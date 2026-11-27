@@ -22,6 +22,7 @@ _pure_cleanup() {
 _pure_cleanup
 _pure_git=''
 _pure_kube=''
+_pure_kubeconfig=''
 _pure_git_pwd=''
 _pure_git_checked=0
 _pure_running=0
@@ -60,7 +61,8 @@ _pure_git_ready() {
     fi
     result=${_pure_output%$'\n'}
     result=${result%$'\r'}
-    if [[ $PWD == $_pure_git_pwd ]]; then
+    if [[ $PWD == $_pure_git_pwd ]] &&
+      [[ ${parameters[KUBECONFIG]-}:${KUBECONFIG-} == "$_pure_kubeconfig" ]]; then
       _pure_git=${result%%$'\t'*}
       _pure_kube=${result#*$'\t'}
       _pure_git_checked=$EPOCHSECONDS
@@ -77,6 +79,12 @@ _pure_git_ready() {
 }
 
 _pure_git_start() {
+  # Include the export flag: kubectl sees only exported values.
+  local kubeconfig=${parameters[KUBECONFIG]-}:${KUBECONFIG-}
+  if [[ $kubeconfig != "$_pure_kubeconfig" ]]; then
+    _pure_kube_refresh || :
+    _pure_kubeconfig=$kubeconfig
+  fi
   # Keep an existing check for this directory, but discard stale results.
   if [[ -n ${_pure_fd-} ]]; then
     [[ $PWD == $_pure_git_pwd ]] && return

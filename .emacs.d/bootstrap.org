@@ -2056,6 +2056,78 @@ helpful, enhance help functions
          ("C-h k" . helpful-key)))
 #+end_src
 
+Start an OpenCode Go chat about a selection. Store the API key from
+[[https://opencode.ai/console][OpenCode Console]] in =~/.authinfo.gpg= (outside the dotfiles repo):
+
+#+begin_example
+machine opencode.ai login apikey password YOUR_OPENCODE_GO_KEY
+#+end_example
+
+Select text and press ~\?~ in Evil visual state, or run ~M-x my/ask-ai-about~.
+The chat starts with the selection, question, major mode, filename and line range.
+Type follow-ups in the chat buffer and send them with ~C-c RET~.
+
+#+begin_src emacs-lisp
+(defvar-local my/opencode-go-session nil)
+
+(defun my/opencode-go-headers (info)
+  "Return OpenCode Go headers for the request described by INFO."
+  `(("Authorization" . ,(concat "Bearer " (gptel-api-key-from-auth-source)))
+    ("User-Agent" . "emacs-gptel/1.0")
+    ("x-opencode-session" . ,(with-current-buffer (plist-get info :buffer)
+                               (or my/opencode-go-session
+                                   (setq my/opencode-go-session (org-id-uuid)))))))
+
+(use-package gptel
+  :ensure t
+  :defer t
+  :config
+  (require 'gptel-openai)
+  (require 'org-id)
+  (setopt gptel-backend '(gptel-openai "OpenCode Go"
+                                       :host "opencode.ai"
+                                       :endpoint "/inference/go/v1/chat/completions"
+                                       :models (glm-5.3-flash)
+                                       :stream t
+                                       :header my/opencode-go-headers)
+          gptel-model 'glm-5.3-flash))
+
+(defun my/ask-ai-about (beg end)
+  "Start a gptel chat about the region from BEG to END."
+  (interactive
+   (if (use-region-p)
+       (list (region-beginning) (region-end))
+     (user-error "Select a region first")))
+  (let* ((selection (buffer-substring-no-properties beg end))
+         (source (if-let* ((file buffer-file-name))
+                     (if-let* ((project (project-current)))
+                         (file-relative-name file (project-root project))
+                       (file-name-nondirectory file))
+                   (buffer-name)))
+         (prompt (format "Mode: %s\nSource: %s\nLines: %d–%d\n\nQuestion: %s\n\nSelection:\n%s"
+                         major-mode source
+                         (line-number-at-pos beg t) (line-number-at-pos (1- end) t)
+                         (read-string "Ask AI: ") selection)))
+    (require 'gptel)
+    (let ((chat (generate-new-buffer "*LLM Help*")))
+      (with-current-buffer chat
+        (markdown-ts-mode)
+        ;; Suppress gptel's full-reply highlight when streaming finishes.
+        (setq-local pulse-flag 'never
+                    gptel-use-context nil
+                    gptel-use-tools nil
+                    gptel-log-level nil
+                    gptel-system-prompt "Help the user learn about the selection and their follow-up questions.")
+        (gptel-mode 1)
+        (add-hook 'gptel-post-response-functions (lambda (&rest _) (goto-char (point-max))) nil t)
+        (insert (gptel-prompt-prefix-string) prompt))
+      (with-selected-window
+          (display-buffer chat '(display-buffer-in-side-window
+                                 (side . right) (window-width . 0.4)))
+        (goto-char (point-max))
+        (gptel-send)))))
+#+end_src
+
 Use ESC key instead C-g to close and abort
 
 Copied from somewhere

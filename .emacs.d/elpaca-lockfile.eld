@@ -622,6 +622,19 @@
 		     :inherit t :depth treeless :ref
 		     "72f556524b88e9d30dc7fc5b0dc32078c166fda7" :id
 		     goto-chg :type git))
+ (gptel :source "elpaca-menu-lock-file" :recipe
+	(:package "gptel" :repo "karthink/gptel" :fetcher github
+		  :files
+		  ("*.el" "*.el.in" "dir" "*.info" "*.texi"
+		   "*.texinfo" "doc/dir" "doc/*.info" "doc/*.texi"
+		   "doc/*.texinfo" "lisp/*.el" "docs/dir"
+		   "docs/*.info" "docs/*.texi" "docs/*.texinfo"
+		   (:exclude ".dir-locals.el" "test.el" "tests.el"
+			     "*-test.el" "*-tests.el" "LICENSE"
+			     "README*" "*-pkg.el"))
+		  :source "MELPA" :id gptel :type git :protocol https
+		  :inherit t :depth treeless :ref
+		  "743173759fd7e545deaaf80e39d08ec441d6c8ee"))
  (graphql-mode :source "elpaca-menu-lock-file" :recipe
 	       (:package "graphql-mode" :repo "davazp/graphql-mode"
 			 :fetcher github :files
@@ -1653,7 +1666,7 @@
 			 (:exclude ".dir-locals.el" "test.el"
 				   "tests.el" "*-test.el" "*-tests.el"
 				   "LICENSE" "README*" "*-pkg.el"))
-			:source "MELPA" :id zig-ts-mode :type git
-			:protocol https :inherit t :depth treeless
-			:ref
+			:source "elpaca-menu-lock-file" :id
+			zig-ts-mode :type git :protocol https :inherit
+			t :depth treeless :ref
 			"4c03d52bd1e7f1b5601c638bff109b6e763b1cab")))

@@ -1,4 +1,4 @@
-# A small Pure-style prompt with asynchronous local Git/JJ checks; no fetches.
+# A small Pure-style prompt with asynchronous Git/JJ and Kubernetes checks; no fetches.
 autoload -Uz add-zsh-hook
 zmodload zsh/datetime
 zmodload zsh/zpty
@@ -6,31 +6,37 @@ zmodload zsh/zpty
 # Build literal prompt text, not through shell substitutions.
 unsetopt promptsubst
 
+# Use the previous cleanup function when sourcing this file again.
+if [[ -n ${functions[_pure_cleanup]-} ]]; then
+  _pure_cleanup
+fi
+
 _pure_cleanup() {
-  if [[ -n ${_pure_fd-} ]]; then
-    zle -F "$_pure_fd"
+  # zpty children inherit zshexit hooks but must not stop sibling workers.
+  [[ -o interactive ]] || return 0
+  local worker fd
+  for worker in git kube; do
+    [[ -n ${1-} && $1 != "$worker" ]] && continue
+    fd=${_pure_fds[$worker]-}
+    [[ -n $fd ]] || continue
+    zle -F "$fd"
     # zpty deletes the worker and signals its entire process group.
-    if ! zpty -d _pure_worker 2>/dev/null; then
-      # Also allow reloading from the old process-substitution implementation.
-      exec {_pure_fd}<&-
-    fi
-    unset _pure_fd _pure_output
-  fi
+    zpty -d "_pure_${worker}_worker" 2>/dev/null
+    unset "_pure_fds[$worker]" "_pure_outputs[$worker]"
+  done
 }
 
-# Drop an old worker's descriptor when sourcing this file again.
-_pure_cleanup
+typeset -gA _pure_fds=() _pure_outputs=() _pure_checked=()
 _pure_git=''
 _pure_kube=''
 _pure_kubeconfig=''
-_pure_git_pwd=''
-_pure_git_checked=0
+_pure_pwd=''
 _pure_running=0
 
 _pure_kube_refresh() {
   _pure_kube=''
-  _pure_git_checked=0
-  [[ -n ${_pure_fd-} ]] && _pure_cleanup
+  unset '_pure_checked[kube]'
+  [[ -n ${_pure_fds[kube]-} ]] && _pure_cleanup kube
 }
 
 _pure_render() {
@@ -47,65 +53,48 @@ _pure_render() {
   RPROMPT=''
 }
 
-_pure_git_ready() {
-  local result
-  if [[ $1 != ${_pure_fd-} ]]; then
-    return
-  fi
+_pure_ready() {
+  local worker=git result
+  [[ $1 == ${_pure_fds[kube]-} ]] && worker=kube
+  [[ $1 == ${_pure_fds[$worker]-} ]] || return
+  local name="_pure_${worker}_worker"
   # A closed writer can report hup while its final result is still buffered.
-  if [[ -z ${2-} || ${2-} == hup ]] && zpty -rt _pure_worker result; then
-    _pure_output=${_pure_output-}$result
-    if [[ $_pure_output != *$'\n' ]]; then
-      [[ -n ${2-} ]] && _pure_cleanup
+  if [[ -z ${2-} || ${2-} == hup ]] && zpty -rt "$name" result; then
+    result=${_pure_outputs[$worker]-}$result
+    if [[ $result != *$'\n' ]]; then
+      _pure_outputs[$worker]=$result
+      [[ -n ${2-} ]] && _pure_cleanup "$worker"
       return 0
     fi
-    result=${_pure_output%$'\n'}
+    result=${result%$'\n'}
     result=${result%$'\r'}
-    if [[ $PWD == $_pure_git_pwd ]] &&
-      [[ ${parameters[KUBECONFIG]-}:${KUBECONFIG-} == "$_pure_kubeconfig" ]]; then
-      _pure_git=${result%%$'\t'*}
-      _pure_kube=${result#*$'\t'}
-      _pure_git_checked=$EPOCHSECONDS
+    if [[ $PWD == "$_pure_pwd" ]] &&
+      { [[ $worker == git ]] ||
+        [[ ${parameters[KUBECONFIG]-}:${KUBECONFIG-} == "$_pure_kubeconfig" ]]; }; then
+      if [[ $worker == git ]]; then
+        _pure_git=$result
+      else
+        _pure_kube=$result
+      fi
+      _pure_checked[$worker]=$EPOCHSECONDS
       _pure_render
       if ((_pure_running == 0)) && zle; then
         zle reset-prompt
       fi
     fi
-  elif [[ -z ${2-} ]] && zpty -t _pure_worker; then
+  elif [[ -z ${2-} ]] && zpty -t "$name"; then
     # No complete result yet; wait for the next readable event.
     return
   fi
-  _pure_cleanup
+  _pure_cleanup "$worker"
 }
 
-_pure_git_start() {
-  # Include the export flag: kubectl sees only exported values.
-  local kubeconfig=${parameters[KUBECONFIG]-}:${KUBECONFIG-}
-  if [[ $kubeconfig != "$_pure_kubeconfig" ]]; then
-    _pure_kube_refresh || :
-    _pure_kubeconfig=$kubeconfig
-  fi
-  # Keep an existing check for this directory, but discard stale results.
-  if [[ -n ${_pure_fd-} ]]; then
-    [[ $PWD == $_pure_git_pwd ]] && return
-    _pure_cleanup
-  fi
-  # Cache completed checks for five seconds, including outside repositories.
-  if [[ $PWD == $_pure_git_pwd ]] &&
-    ((EPOCHSECONDS - _pure_git_checked < 5)); then
-    return
-  fi
-  if [[ $PWD != $_pure_git_pwd ]]; then
-    _pure_git=''
-  fi
-  _pure_git_pwd=$PWD
-
-  _pure_worker() {
-    # Keep Git/JJ and their children in the worker's isolated process group.
-    unsetopt monitor
-    trap - HUP
+_pure_worker() {
+  # Keep child commands in this worker's isolated process group.
+  unsetopt monitor
+  trap - HUP
+  if [[ $1 == git ]]; then
     local git_state line git_dir operation oid branch='' dirty='' details=''
-    local kube='' kube_context kube_display kube_project
     local ahead=0 behind=0
     local repo_dir=$PWD jj_state jj_change jj_dirty jj_conflict jj_bookmarks
     # Use the nearest repository; JJ wins when .jj and .git are colocated.
@@ -164,6 +153,9 @@ _pure_git_start() {
         [[ -n $operation ]] && details+=" %F{yellow}${operation}%f"
       fi
     fi
+    print -r -- "$details"
+  else
+    local kube='' kube_context kube_display kube_project
     if command -v kubectl >/dev/null 2>&1; then
       kube_context=$(command kubectl config current-context 2>/dev/null)
       kube_context=${kube_context//[[:cntrl:]]/ }
@@ -181,12 +173,35 @@ _pure_git_start() {
         fi
       fi
     fi
-    print -r -- "$details"$'\t'"$kube"
-  }
-  if zpty -b _pure_worker _pure_worker; then
-    _pure_fd=$REPLY
-    zle -F "$_pure_fd" _pure_git_ready
+    print -r -- "$kube"
   fi
+}
+
+_pure_start() {
+  # Include the export flag: kubectl sees only exported values.
+  local kubeconfig=${parameters[KUBECONFIG]-}:${KUBECONFIG-}
+  if [[ $PWD != "$_pure_pwd" ]]; then
+    _pure_cleanup
+    _pure_git=''
+    _pure_checked=()
+    _pure_pwd=$PWD
+  fi
+  if [[ $kubeconfig != "$_pure_kubeconfig" ]]; then
+    _pure_kube_refresh || :
+    _pure_kubeconfig=$kubeconfig
+  fi
+
+  local worker name
+  for worker in git kube; do
+    [[ -n ${_pure_fds[$worker]-} ]] && continue
+    # Cache completed checks for five seconds, including empty results.
+    ((EPOCHSECONDS - ${_pure_checked[$worker]:-0} < 5)) && continue
+    name="_pure_${worker}_worker"
+    if zpty -b "$name" _pure_worker "$worker"; then
+      _pure_fds[$worker]=$REPLY
+      zle -F "$REPLY" _pure_ready
+    fi
+  done
 }
 
 _pure_preexec() {
@@ -218,7 +233,7 @@ _pure_precmd() {
   fi
   unset _pure_started
 
-  _pure_git_start
+  _pure_start
   _pure_render
 }
 

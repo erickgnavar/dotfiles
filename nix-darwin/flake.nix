@@ -13,7 +13,7 @@
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     emacs-src = {
-      url = "github:emacs-mirror/emacs/93855621993796252e282c128f977512a3d813a6";
+      url = "github:emacs-mirror/emacs/90057b05f0d816f02ba604eb0742475caa6d467e";
       flake = false;
     };
   };

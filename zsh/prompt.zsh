@@ -54,7 +54,7 @@ _pure_render() {
 }
 
 _pure_ready() {
-  local worker=git result
+  local worker=git result previous_prompt=$PROMPT
   [[ $1 == ${_pure_fds[kube]-} ]] && worker=kube
   [[ $1 == ${_pure_fds[$worker]-} ]] || return
   local name="_pure_${worker}_worker"
@@ -78,7 +78,8 @@ _pure_ready() {
       fi
       _pure_checked[$worker]=$EPOCHSECONDS
       _pure_render
-      if ((_pure_running == 0)) && zle; then
+      # Redrawing an unchanged prompt can erase output from background jobs.
+      if [[ $PROMPT != "$previous_prompt" ]] && ((_pure_running == 0)) && zle; then
         zle reset-prompt
       fi
     fi

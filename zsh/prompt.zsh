@@ -97,22 +97,21 @@ _pure_worker() {
     while [[ $repo_dir != / && ! -e $repo_dir/.jj && ! -e $repo_dir/.git ]]; do
       repo_dir=${repo_dir:h}
     done
-    if [[ -d $repo_dir/.jj ]] && command -v jj >/dev/null 2>&1; then
-      # Never snapshot or update the working copy just to render the prompt.
-      if jj_state=$(command jj --ignore-working-copy --color=never --no-pager log -G -r @ \
+    # Never snapshot or update the working copy just to render the prompt.
+    if [[ -d $repo_dir/.jj ]] && command -v jj >/dev/null 2>&1 &&
+      jj_state=$(command jj --ignore-working-copy --color=never --no-pager log -G -r @ \
         -T 'change_id.short(8) ++ " " ++ if(empty, "0", "1") ++ " " ++
           if(conflict, "1", "0") ++ " " ++ local_bookmarks.map(|b| b.name()).join(", ")' \
         2>/dev/null); then
-        # Bookmark names must not introduce prompt escapes or extra lines.
-        IFS=' ' read -r jj_change jj_dirty jj_conflict jj_bookmarks \
-          <<<"${jj_state//[[:cntrl:]]/ }"
-        details=' %F{242}'
-        [[ -n $jj_bookmarks ]] && details+="${jj_bookmarks//\%/%%} "
-        details+="jj(${jj_change})"
-        [[ $jj_dirty == 1 ]] && details+='%F{218}*'
-        details+='%f'
-        [[ $jj_conflict == 1 ]] && details+=' %F{yellow}conflict%f'
-      fi
+      # Bookmark names must not introduce prompt escapes or extra lines.
+      IFS=' ' read -r jj_change jj_dirty jj_conflict jj_bookmarks \
+        <<<"${jj_state//[[:cntrl:]]/ }"
+      details=' %F{242}'
+      [[ -n $jj_bookmarks ]] && details+="${jj_bookmarks//\%/%%} "
+      details+="jj(${jj_change})"
+      [[ $jj_dirty == 1 ]] && details+='%F{218}*'
+      details+='%f'
+      [[ $jj_conflict == 1 ]] && details+=' %F{yellow}conflict%f'
     # Read branch, dirtiness and local upstream counts from one status snapshot.
     elif git_state=$(GIT_OPTIONAL_LOCKS=0 command git status \
       --porcelain=v2 --branch --ahead-behind 2>/dev/null); then

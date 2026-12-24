@@ -2,6 +2,7 @@
 autoload -Uz add-zsh-hook
 zmodload zsh/datetime
 zmodload zsh/zpty
+zmodload zsh/zselect
 
 # Build literal prompt text, not through shell substitutions.
 unsetopt promptsubst
@@ -172,10 +173,31 @@ _pure_worker() {
   fi
 }
 
+_pure_head_start() {
+  # Give Git/JJ and Kubernetes up to 120 ms total on startup or directory change.
+  local timestamp fraction fd
+  local -i now deadline=0 timeout
+  local -A ready
+  while ((${#_pure_fds})); do
+    # zselect takes centiseconds; keep the deadline in the same units.
+    timestamp=$EPOCHREALTIME
+    fraction=${timestamp#*.}
+    now=$((${timestamp%.*} * 100 + 10#${fraction:0:2}))
+    ((deadline)) || deadline=$((now + 12))
+    timeout=$((deadline - now))
+    ((timeout > 0)) || break
+    zselect -t "$timeout" -A ready "${_pure_fds[@]}" || break
+    for fd in "${_pure_fds[@]}"; do
+      [[ -n ${ready[$fd]-} ]] && _pure_ready "$fd"
+    done
+  done
+}
+
 _pure_start() {
   # Include the export flag: kubectl sees only exported values.
-  local kubeconfig=${parameters[KUBECONFIG]-}:${KUBECONFIG-}
+  local kubeconfig=${parameters[KUBECONFIG]-}:${KUBECONFIG-} directory_changed=0
   if [[ $PWD != "$_pure_pwd" ]]; then
+    directory_changed=1
     _pure_cleanup
     _pure_git=''
     _pure_checked=()
@@ -197,6 +219,9 @@ _pure_start() {
       zle -F "$REPLY" _pure_ready
     fi
   done
+  if ((directory_changed)); then
+    _pure_head_start
+  fi
 }
 
 _pure_preexec() {

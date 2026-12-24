@@ -31,7 +31,6 @@ _pure_git=''
 _pure_kube=''
 _pure_kubeconfig=''
 _pure_pwd=''
-_pure_running=0
 
 _pure_kube_refresh() {
   _pure_kube=''
@@ -54,7 +53,7 @@ _pure_render() {
 }
 
 _pure_ready() {
-  local worker=git result previous_prompt=$PROMPT
+  local worker=git result
   [[ $1 == ${_pure_fds[kube]-} ]] && worker=kube
   [[ $1 == ${_pure_fds[$worker]-} ]] || return
   local name="_pure_${worker}_worker"
@@ -76,12 +75,8 @@ _pure_ready() {
       else
         _pure_kube=$result
       fi
+      # Render on the next prompt; an async redraw can erase background output.
       _pure_checked[$worker]=$EPOCHSECONDS
-      _pure_render
-      # Redrawing an unchanged prompt can erase output from background jobs.
-      if [[ $PROMPT != "$previous_prompt" ]] && ((_pure_running == 0)) && zle; then
-        zle reset-prompt
-      fi
     fi
   elif [[ -z ${2-} ]] && zpty -t "$name"; then
     # No complete result yet; wait for the next readable event.
@@ -206,13 +201,11 @@ _pure_start() {
 }
 
 _pure_preexec() {
-  _pure_running=1
   _pure_started=$EPOCHSECONDS
 }
 
 _pure_precmd() {
   local exit_code=$? elapsed days hours minutes duration=''
-  _pure_running=0
   _pure_color=magenta
   _pure_duration=''
 

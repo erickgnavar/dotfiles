@@ -220,6 +220,7 @@ in
   };
 
   services.dbus.enable = true;
+  services.power-profiles-daemon.enable = true;
   # Enable the Trash backend used by Nautilus.
   services.gvfs.enable = true;
 

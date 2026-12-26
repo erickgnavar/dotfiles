@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
 </head>
 <body>
 <div id="preamble" class="status">
-<nav class="page-links"><a href="index.html">Dotfiles</a><a href="https://github.com/erickgnavar/dotfiles/blob/5924715fb81dd08a2025b4f27cf5a6dba611b87e/.emacs.d/bootstrap.org">View on GitHub</a></nav>
+<nav class="page-links"><a href="index.html">Dotfiles</a><a href="https://github.com/erickgnavar/dotfiles/blob/0cbdb3ab26b02c25009c874d3681caa3c0a96dc6/.emacs.d/bootstrap.org">View on GitHub</a></nav>
 </div>
 <div id="content" class="content">
 <h1 class="title">Emacs config</h1>
@@ -129,172 +129,172 @@ document.addEventListener('DOMContentLoaded', () => {
 <h2>Table of Contents</h2>
 <div id="text-table-of-contents" role="doc-toc">
 <ul>
-<li><a href="#org66c0846">Vanilla Emacs setup</a>
+<li><a href="#orgfeb395b">Vanilla Emacs setup</a>
 <ul>
-<li><a href="#org2db525b">Ansi term</a></li>
-<li><a href="#orgfbf3b65">xref</a></li>
-<li><a href="#orga734a58">Occur</a></li>
-<li><a href="#org7c14c0e">Popper.el</a></li>
-<li><a href="#org6d49778">Compilation</a></li>
-<li><a href="#org647737e">Async shell commands</a></li>
-<li><a href="#org7f80efb">Narrowing</a></li>
-<li><a href="#org1ccf3c4">Ediff</a></li>
+<li><a href="#orgadc7383">Ansi term</a></li>
+<li><a href="#orgde35a01">xref</a></li>
+<li><a href="#org9cbde94">Occur</a></li>
+<li><a href="#orgd3e57f7">Popper.el</a></li>
+<li><a href="#orgce639ec">Compilation</a></li>
+<li><a href="#org2c063c3">Async shell commands</a></li>
+<li><a href="#orge8e61fa">Narrowing</a></li>
+<li><a href="#org8b6471f">Ediff</a></li>
 </ul>
 </li>
-<li><a href="#org105242c">Theme and styles</a>
+<li><a href="#orgd77d2d7">Theme and styles</a>
 <ul>
-<li><a href="#orgc8e1c6e">Spaceink theme</a></li>
-<li><a href="#org509c6db">Doom modeline</a></li>
+<li><a href="#org8b07e28">Spaceink theme</a></li>
+<li><a href="#org17b9247">Doom modeline</a></li>
 </ul>
 </li>
-<li><a href="#org7b60d5f">Dired</a>
+<li><a href="#orgf27878d">Dired</a>
 <ul>
-<li><a href="#orgc3a1453">Dired preview</a></li>
-<li><a href="#org5cc7add">Nerd icons dired</a></li>
-<li><a href="#orga0b3237">Dired subtree</a></li>
+<li><a href="#org477f98b">Dired preview</a></li>
+<li><a href="#org184e569">Nerd icons dired</a></li>
+<li><a href="#org96a278c">Dired subtree</a></li>
 </ul>
 </li>
-<li><a href="#orgd5eff56">Editor enhancements</a>
+<li><a href="#orgaedebff">Editor enhancements</a>
 <ul>
-<li><a href="#orga5062c5">Whitespace</a></li>
-<li><a href="#orga62df72">Deactivate extended region in visual mode</a></li>
-<li><a href="#org2d594c7">Dark and transparent title bar in macOS</a></li>
-<li><a href="#org1fded49">Highlight TODO, FIXME, etc</a></li>
-<li><a href="#org7780776">Auto fill mode</a></li>
-<li><a href="#org01d7e92">Load PATH environment</a></li>
-<li><a href="#org9631bc6">Editorconfig</a></li>
-<li><a href="#orgbd56a79">Snippets</a></li>
-<li><a href="#org907f473">Highlight thing</a></li>
-<li><a href="#orgfe2a55d">Various changes</a></li>
-<li><a href="#orgfca5835">Reformatter</a></li>
-<li><a href="#org8b1508e">Hydra for major modes</a></li>
-<li><a href="#org7fb5e8c">Vterm</a></li>
-<li><a href="#orgcbf9a36">Toggle terminal</a></li>
-<li><a href="#orgef1cba3">Spelling</a></li>
-<li><a href="#orgdfa0238">iSpell</a></li>
-<li><a href="#org9fd4f2e">Tree sitter</a></li>
+<li><a href="#org5601661">Whitespace</a></li>
+<li><a href="#org93720ea">Deactivate extended region in visual mode</a></li>
+<li><a href="#org9c965f8">Dark and transparent title bar in macOS</a></li>
+<li><a href="#orgb785c73">Highlight TODO, FIXME, etc</a></li>
+<li><a href="#orgc66c10c">Auto fill mode</a></li>
+<li><a href="#org6209927">Load PATH environment</a></li>
+<li><a href="#orgdff20ff">Editorconfig</a></li>
+<li><a href="#org31d8407">Snippets</a></li>
+<li><a href="#orge55c33f">Highlight thing</a></li>
+<li><a href="#orgdf2cc3b">Various changes</a></li>
+<li><a href="#org693ba7f">Reformatter</a></li>
+<li><a href="#orge5a59f3">Hydra for major modes</a></li>
+<li><a href="#orga9f8007">Vterm</a></li>
+<li><a href="#org5f23fef">Toggle terminal</a></li>
+<li><a href="#orgd7d9548">Spelling</a></li>
+<li><a href="#orgb90b0a5">iSpell</a></li>
+<li><a href="#orgf3b1264">Tree sitter</a></li>
 </ul>
 </li>
-<li><a href="#org1dab91c">Evil</a>
+<li><a href="#org0a21d93">Evil</a>
 <ul>
-<li><a href="#org4c9a0c1">Evil collection</a></li>
+<li><a href="#org8a5b18a">Evil collection</a></li>
 </ul>
 </li>
-<li><a href="#orga0561a8">Utils</a>
+<li><a href="#org06d34c0">Utils</a>
 <ul>
-<li><a href="#org0933310">Which-key</a></li>
-<li><a href="#org0ce6b85">Auto pair</a></li>
-<li><a href="#org3cc1a46">Restclient</a></li>
-<li><a href="#orgb250738">Rainbow delimiters</a></li>
-<li><a href="#org97b6faa">XML formatter</a></li>
-<li><a href="#orgf55561a">SQL formatter</a></li>
-<li><a href="#org22d7d03">SQL linter using sqlfluff</a></li>
+<li><a href="#orgbf2ac77">Which-key</a></li>
+<li><a href="#org81c4b6c">Auto pair</a></li>
+<li><a href="#org6b4eb5e">Restclient</a></li>
+<li><a href="#org5c54828">Rainbow delimiters</a></li>
+<li><a href="#org43c64b1">XML formatter</a></li>
+<li><a href="#org422318f">SQL formatter</a></li>
+<li><a href="#org0a269d6">SQL linter using sqlfluff</a></li>
 </ul>
 </li>
-<li><a href="#org71b8338">Common packages</a>
+<li><a href="#org7ae18bc">Common packages</a>
 <ul>
-<li><a href="#org8fec10b">Company</a></li>
-<li><a href="#org589be2e">Flymake</a></li>
-<li><a href="#orgfd45f75">Mise</a></li>
-<li><a href="#orgca40dab">Cloak mode</a></li>
-<li><a href="#orgca5f4cb">perspective.el</a></li>
-<li><a href="#org15da0d0">Project.el</a></li>
-<li><a href="#orga251d63">Completion</a></li>
+<li><a href="#org2e4fdfb">Company</a></li>
+<li><a href="#orga4c033b">Flymake</a></li>
+<li><a href="#orge6a1d73">Mise</a></li>
+<li><a href="#org6408c8a">Cloak mode</a></li>
+<li><a href="#orgdfdb035">perspective.el</a></li>
+<li><a href="#org5a3075a">Project.el</a></li>
+<li><a href="#orgf646d75">Completion</a></li>
 </ul>
 </li>
-<li><a href="#orga166b25">Emacs process list</a></li>
-<li><a href="#org2be93db">Git backup</a></li>
-<li><a href="#org9433899">Meme</a></li>
-<li><a href="#orgacc4787">Orgmode</a>
+<li><a href="#orgc6ba1e2">Emacs process list</a></li>
+<li><a href="#org1d7083d">Git backup</a></li>
+<li><a href="#org9116805">Meme</a></li>
+<li><a href="#orge32ffcc">Orgmode</a>
 <ul>
-<li><a href="#org3b5560b">Org typst</a></li>
-<li><a href="#org2478a1e">Org modern</a></li>
-<li><a href="#orgfa3b6e9">Org tree slide</a></li>
+<li><a href="#org2316051">Org typst</a></li>
+<li><a href="#org3063c9c">Org modern</a></li>
+<li><a href="#org4e1fcbf">Org tree slide</a></li>
 </ul>
 </li>
-<li><a href="#org3870a11">Denote</a></li>
-<li><a href="#orge781af5">Typst</a></li>
-<li><a href="#org558a479">Git</a>
+<li><a href="#org496baee">Denote</a></li>
+<li><a href="#orgf6ef48e">Typst</a></li>
+<li><a href="#org3fd1177">Git</a>
 <ul>
-<li><a href="#orgb34cf0d">Git-link</a></li>
-<li><a href="#org07d1edd">Git modes</a></li>
-<li><a href="#orgdeb45c5">Transient</a></li>
-<li><a href="#orgb175866">JJ</a></li>
-<li><a href="#org3814485">Magit</a></li>
-<li><a href="#org83be57d">Magit delta</a></li>
-<li><a href="#org1040baf">Git diff-hl</a></li>
-<li><a href="#org78e04da">Timemachine</a></li>
-<li><a href="#org2336afb">Gist</a></li>
-<li><a href="#orgfc2037a">Linkode</a></li>
+<li><a href="#org7fd24e4">Git-link</a></li>
+<li><a href="#orgbc289ff">Git modes</a></li>
+<li><a href="#org54e45d5">Transient</a></li>
+<li><a href="#orgd44c6c0">JJ</a></li>
+<li><a href="#org24c526e">Magit</a></li>
+<li><a href="#orga8755a2">Magit delta</a></li>
+<li><a href="#org6230c05">Git diff-hl</a></li>
+<li><a href="#org1881dd0">Timemachine</a></li>
+<li><a href="#org142716c">Gist</a></li>
+<li><a href="#org63a7560">Linkode</a></li>
 </ul>
 </li>
-<li><a href="#orgc204c3b">Web</a>
+<li><a href="#org2764c66">Web</a>
 <ul>
-<li><a href="#org1ebabd5">Web mode</a></li>
-<li><a href="#org255a358">Emmet</a></li>
-<li><a href="#orgc50ec45">CSS mode</a></li>
-<li><a href="#orgde1b02b">Rainbow</a></li>
+<li><a href="#org8979671">Web mode</a></li>
+<li><a href="#org1779472">Emmet</a></li>
+<li><a href="#orgd0259e0">CSS mode</a></li>
+<li><a href="#org66aa7cb">Rainbow</a></li>
 </ul>
 </li>
-<li><a href="#orgecf0d8c">Telegram</a></li>
-<li><a href="#orge462b04">Miscellaneous</a></li>
-<li><a href="#orge5f5517">LSP</a></li>
-<li><a href="#org8e72d71">Programming languages</a>
+<li><a href="#org8d7ac84">Telegram</a></li>
+<li><a href="#org016c3be">Miscellaneous</a></li>
+<li><a href="#org468b4a8">LSP</a></li>
+<li><a href="#orge614c97">Programming languages</a>
 <ul>
-<li><a href="#org3597af0">Shell scripts</a></li>
-<li><a href="#org1b69335">C</a></li>
-<li><a href="#org962ed02">Python</a></li>
-<li><a href="#orgdb9dd80">Erlang</a></li>
-<li><a href="#org4f866c8">Elixir</a>
+<li><a href="#org2f30250">Shell scripts</a></li>
+<li><a href="#orgf73dda2">C</a></li>
+<li><a href="#org809d44b">Python</a></li>
+<li><a href="#orgd391784">Erlang</a></li>
+<li><a href="#orgea23203">Elixir</a>
 <ul>
-<li><a href="#org11d0ba9">LSP server building</a></li>
-<li><a href="#orgb0eea80">Compilation integration</a></li>
-<li><a href="#org8e90b94">Config</a></li>
+<li><a href="#orgca74f19">LSP server building</a></li>
+<li><a href="#orgf14b24a">Compilation integration</a></li>
+<li><a href="#org904d4f3">Config</a></li>
 </ul>
 </li>
-<li><a href="#org0529c9c">LFE</a></li>
-<li><a href="#org9ec2252">Elm</a></li>
-<li><a href="#org72d372b">Haskell</a></li>
-<li><a href="#org3e23ae3">Lua</a></li>
-<li><a href="#orgfadc6cc">Java</a></li>
-<li><a href="#org2ce17d0">Javascript</a>
+<li><a href="#org9343f52">LFE</a></li>
+<li><a href="#orgef17714">Elm</a></li>
+<li><a href="#org213d85f">Haskell</a></li>
+<li><a href="#orge9af753">Lua</a></li>
+<li><a href="#org0ac7b0f">Java</a></li>
+<li><a href="#orgd30aac0">Javascript</a>
 <ul>
-<li><a href="#org02bd597">Formattter</a></li>
+<li><a href="#orgb2cf085">Formattter</a></li>
 </ul>
 </li>
-<li><a href="#org1f4de53">Typescript</a></li>
-<li><a href="#org810e6ee">Svelte</a></li>
-<li><a href="#org670345b">Swift</a></li>
-<li><a href="#orga45dd3d">Zig</a></li>
-<li><a href="#org999257b">Odin</a></li>
-<li><a href="#org29aec2d">Rust</a></li>
-<li><a href="#org86c9f90">Golang</a></li>
-<li><a href="#orgfa3d4c6">Common lisp</a></li>
-<li><a href="#org2df87b8">Clojure</a></li>
-<li><a href="#orgaa62bbb">Emacs lisp</a></li>
-<li><a href="#orgab898ee">Dart</a>
+<li><a href="#orgb771a32">Typescript</a></li>
+<li><a href="#org9f3cd03">Svelte</a></li>
+<li><a href="#orgf242cc5">Swift</a></li>
+<li><a href="#orgbb51c1d">Zig</a></li>
+<li><a href="#orgc41bbeb">Odin</a></li>
+<li><a href="#orga6f196c">Rust</a></li>
+<li><a href="#org5b3cede">Golang</a></li>
+<li><a href="#org677b1fb">Common lisp</a></li>
+<li><a href="#orgfeb8524">Clojure</a></li>
+<li><a href="#org7650087">Emacs lisp</a></li>
+<li><a href="#org53e1705">Dart</a>
 <ul>
-<li><a href="#orgf3d1e75">Flutter</a></li>
+<li><a href="#org7446f39">Flutter</a></li>
 </ul>
 </li>
 </ul>
 </li>
-<li><a href="#org60edc04">Writing</a>
+<li><a href="#org3349516">Writing</a>
 <ul>
-<li><a href="#org07ada8a">Hugo</a></li>
+<li><a href="#org16b363c">Hugo</a></li>
 </ul>
 </li>
-<li><a href="#org92f8310">Custom functions</a>
+<li><a href="#org2c8a4b4">Custom functions</a>
 <ul>
-<li><a href="#org37d8859">MacOS</a></li>
+<li><a href="#orga10c9c5">MacOS</a></li>
 </ul>
 </li>
 </ul>
 </div>
 </div>
-<div id="outline-container-org66c0846" class="outline-2">
-<h2 id="org66c0846">Vanilla Emacs setup</h2>
-<div class="outline-text-2" id="text-org66c0846">
+<div id="outline-container-orgfeb395b" class="outline-2">
+<h2 id="orgfeb395b">Vanilla Emacs setup</h2>
+<div class="outline-text-2" id="text-orgfeb395b">
 <p>
 This is required to enable lexical binding in the resulting <code>.el</code> file, which will be used by emacs at startup.
 </p>
@@ -468,9 +468,9 @@ Open scratch buffer
 </pre>
 </div>
 </div>
-<div id="outline-container-org2db525b" class="outline-3">
-<h3 id="org2db525b">Ansi term</h3>
-<div class="outline-text-3" id="text-org2db525b">
+<div id="outline-container-orgadc7383" class="outline-3">
+<h3 id="orgadc7383">Ansi term</h3>
+<div class="outline-text-3" id="text-orgadc7383">
 <p>
 For some reason ansi-term doesn't respect the global keybinding for <code>M-]</code> so this have to be setup in <code>term-raw-map</code> as well.
 </p>
@@ -482,9 +482,9 @@ For some reason ansi-term doesn't respect the global keybinding for <code>M-]</c
 </div>
 </div>
 </div>
-<div id="outline-container-orgfbf3b65" class="outline-3">
-<h3 id="orgfbf3b65">xref</h3>
-<div class="outline-text-3" id="text-orgfbf3b65">
+<div id="outline-container-orgde35a01" class="outline-3">
+<h3 id="orgde35a01">xref</h3>
+<div class="outline-text-3" id="text-orgde35a01">
 <p>
 Enable evil emacs state when entering a xref buffer
 </p>
@@ -496,9 +496,9 @@ Enable evil emacs state when entering a xref buffer
 </div>
 </div>
 </div>
-<div id="outline-container-orga734a58" class="outline-3">
-<h3 id="orga734a58">Occur</h3>
-<div class="outline-text-3" id="text-orga734a58">
+<div id="outline-container-org9cbde94" class="outline-3">
+<h3 id="org9cbde94">Occur</h3>
+<div class="outline-text-3" id="text-org9cbde94">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp"><span class="org-comment-delimiter">;; </span><span class="org-comment">occur is part of replace.el file
 </span>(<span class="org-keyword">with-eval-after-load</span> 'replace
@@ -512,9 +512,9 @@ Enable evil emacs state when entering a xref buffer
 </div>
 </div>
 </div>
-<div id="outline-container-org7c14c0e" class="outline-3">
-<h3 id="org7c14c0e">Popper.el</h3>
-<div class="outline-text-3" id="text-org7c14c0e">
+<div id="outline-container-orgd3e57f7" class="outline-3">
+<h3 id="orgd3e57f7">Popper.el</h3>
+<div class="outline-text-3" id="text-orgd3e57f7">
 <p>
 Display some special buffers in a little window always at bottom
 </p>
@@ -531,9 +531,9 @@ Display some special buffers in a little window always at bottom
 </div>
 </div>
 </div>
-<div id="outline-container-org6d49778" class="outline-3">
-<h3 id="org6d49778">Compilation</h3>
-<div class="outline-text-3" id="text-org6d49778">
+<div id="outline-container-orgce639ec" class="outline-3">
+<h3 id="orgce639ec">Compilation</h3>
+<div class="outline-text-3" id="text-orgce639ec">
 <p>
 Disable <code>h</code> key-binding, this has a conflict with evil-mode left navigation key-binding.
 </p>
@@ -580,9 +580,9 @@ Custom function to select a base directory before running compilation. <code>M-x
 </div>
 </div>
 </div>
-<div id="outline-container-org647737e" class="outline-3">
-<h3 id="org647737e">Async shell commands</h3>
-<div class="outline-text-3" id="text-org647737e">
+<div id="outline-container-org2c063c3" class="outline-3">
+<h3 id="org2c063c3">Async shell commands</h3>
+<div class="outline-text-3" id="text-org2c063c3">
 <p>
 Helper function to run <code>async-shell-command</code> with some tweaks.
 </p>
@@ -601,9 +601,9 @@ By default it will use project root but this can be changed"</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org7f80efb" class="outline-3">
-<h3 id="org7f80efb">Narrowing</h3>
-<div class="outline-text-3" id="text-org7f80efb">
+<div id="outline-container-orge8e61fa" class="outline-3">
+<h3 id="orge8e61fa">Narrowing</h3>
+<div class="outline-text-3" id="text-orge8e61fa">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/toggle-narrowing</span> ()
   <span class="org-doc">"Toggle narrow on the selected region."</span>
@@ -617,9 +617,9 @@ By default it will use project root but this can be changed"</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org1ccf3c4" class="outline-3">
-<h3 id="org1ccf3c4">Ediff</h3>
-<div class="outline-text-3" id="text-org1ccf3c4">
+<div id="outline-container-org8b6471f" class="outline-3">
+<h3 id="org8b6471f">Ediff</h3>
+<div class="outline-text-3" id="text-org8b6471f">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'ediff
   (<span class="org-keyword">setq</span> ediff-split-window-function 'split-window-horizontally)
@@ -630,13 +630,13 @@ By default it will use project root but this can be changed"</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org105242c" class="outline-2">
-<h2 id="org105242c">Theme and styles</h2>
-<div class="outline-text-2" id="text-org105242c">
+<div id="outline-container-orgd77d2d7" class="outline-2">
+<h2 id="orgd77d2d7">Theme and styles</h2>
+<div class="outline-text-2" id="text-orgd77d2d7">
 </div>
-<div id="outline-container-orgc8e1c6e" class="outline-3">
-<h3 id="orgc8e1c6e">Spaceink theme</h3>
-<div class="outline-text-3" id="text-orgc8e1c6e">
+<div id="outline-container-org8b07e28" class="outline-3">
+<h3 id="org8b07e28">Spaceink theme</h3>
+<div class="outline-text-3" id="text-org8b07e28">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> color-theme-sanityinc-tomorrow
   <span class="org-builtin">:ensure</span> t
@@ -646,9 +646,9 @@ By default it will use project root but this can be changed"</span>
 </div>
 </div>
 </div>
-<div id="outline-container-org509c6db" class="outline-3">
-<h3 id="org509c6db">Doom modeline</h3>
-<div class="outline-text-3" id="text-org509c6db">
+<div id="outline-container-org17b9247" class="outline-3">
+<h3 id="org17b9247">Doom modeline</h3>
+<div class="outline-text-3" id="text-org17b9247">
 <p>
 Enable <code>display-battery-mode</code> only if a battery is present. <code>(battery)</code> reports "battery N/A" on
 desktops, which we use to detect the absence of a battery.
@@ -675,9 +675,9 @@ desktops, which we use to detect the absence of a battery.
 </div>
 </div>
 </div>
-<div id="outline-container-org7b60d5f" class="outline-2">
-<h2 id="org7b60d5f">Dired</h2>
-<div class="outline-text-2" id="text-org7b60d5f">
+<div id="outline-container-orgf27878d" class="outline-2">
+<h2 id="orgf27878d">Dired</h2>
+<div class="outline-text-2" id="text-orgf27878d">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> <span class="org-string">"dired"</span>
   (add-hook 'dired-mode-hook 'evil-emacs-state)
@@ -685,9 +685,9 @@ desktops, which we use to detect the absence of a battery.
 </pre>
 </div>
 </div>
-<div id="outline-container-orgc3a1453" class="outline-3">
-<h3 id="orgc3a1453">Dired preview</h3>
-<div class="outline-text-3" id="text-orgc3a1453">
+<div id="outline-container-org477f98b" class="outline-3">
+<h3 id="org477f98b">Dired preview</h3>
+<div class="outline-text-3" id="text-org477f98b">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> dired-preview
   <span class="org-builtin">:ensure</span> t
@@ -700,9 +700,9 @@ desktops, which we use to detect the absence of a battery.
 </div>
 </div>
 </div>
-<div id="outline-container-org5cc7add" class="outline-3">
-<h3 id="org5cc7add">Nerd icons dired</h3>
-<div class="outline-text-3" id="text-org5cc7add">
+<div id="outline-container-org184e569" class="outline-3">
+<h3 id="org184e569">Nerd icons dired</h3>
+<div class="outline-text-3" id="text-org184e569">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> nerd-icons-dired
   <span class="org-builtin">:ensure</span> t
@@ -713,9 +713,9 @@ desktops, which we use to detect the absence of a battery.
 </div>
 </div>
 </div>
-<div id="outline-container-orga0b3237" class="outline-3">
-<h3 id="orga0b3237">Dired subtree</h3>
-<div class="outline-text-3" id="text-orga0b3237">
+<div id="outline-container-org96a278c" class="outline-3">
+<h3 id="org96a278c">Dired subtree</h3>
+<div class="outline-text-3" id="text-org96a278c">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> dired-subtree
   <span class="org-builtin">:ensure</span> t
@@ -727,13 +727,13 @@ desktops, which we use to detect the absence of a battery.
 </div>
 </div>
 </div>
-<div id="outline-container-orgd5eff56" class="outline-2">
-<h2 id="orgd5eff56">Editor enhancements</h2>
-<div class="outline-text-2" id="text-orgd5eff56">
+<div id="outline-container-orgaedebff" class="outline-2">
+<h2 id="orgaedebff">Editor enhancements</h2>
+<div class="outline-text-2" id="text-orgaedebff">
 </div>
-<div id="outline-container-orga5062c5" class="outline-3">
-<h3 id="orga5062c5">Whitespace</h3>
-<div class="outline-text-3" id="text-orga5062c5">
+<div id="outline-container-org5601661" class="outline-3">
+<h3 id="org5601661">Whitespace</h3>
+<div class="outline-text-3" id="text-org5601661">
 <p>
 Show special markers for tab and endline characters in <code>prog-mode</code>
 </p>
@@ -750,9 +750,9 @@ Show special markers for tab and endline characters in <code>prog-mode</code>
 </div>
 </div>
 </div>
-<div id="outline-container-orga62df72" class="outline-3">
-<h3 id="orga62df72">Deactivate extended region in visual mode</h3>
-<div class="outline-text-3" id="text-orga62df72">
+<div id="outline-container-org93720ea" class="outline-3">
+<h3 id="org93720ea">Deactivate extended region in visual mode</h3>
+<div class="outline-text-3" id="text-org93720ea">
 <p>
 Allow to visual mode work more like vim visual highlighting.
 </p>
@@ -763,9 +763,9 @@ Allow to visual mode work more like vim visual highlighting.
 </div>
 </div>
 </div>
-<div id="outline-container-org2d594c7" class="outline-3">
-<h3 id="org2d594c7">Dark and transparent title bar in macOS</h3>
-<div class="outline-text-3" id="text-org2d594c7">
+<div id="outline-container-org9c965f8" class="outline-3">
+<h3 id="org9c965f8">Dark and transparent title bar in macOS</h3>
+<div class="outline-text-3" id="text-org9c965f8">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">when</span> (memq window-system '(mac ns))
   (add-to-list 'default-frame-alist '(ns-transparent-titlebar . t))
@@ -774,9 +774,9 @@ Allow to visual mode work more like vim visual highlighting.
 </div>
 </div>
 </div>
-<div id="outline-container-org1fded49" class="outline-3">
-<h3 id="org1fded49">Highlight TODO, FIXME, etc</h3>
-<div class="outline-text-3" id="text-org1fded49">
+<div id="outline-container-orgb785c73" class="outline-3">
+<h3 id="orgb785c73">Highlight TODO, FIXME, etc</h3>
+<div class="outline-text-3" id="text-orgb785c73">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/highlight-todo-like-words</span> ()
   <span class="org-doc">"Highlight TODO like keywords."</span>
@@ -789,9 +789,9 @@ Allow to visual mode work more like vim visual highlighting.
 </div>
 </div>
 </div>
-<div id="outline-container-org7780776" class="outline-3">
-<h3 id="org7780776">Auto fill mode</h3>
-<div class="outline-text-3" id="text-org7780776">
+<div id="outline-container-orgc66c10c" class="outline-3">
+<h3 id="orgc66c10c">Auto fill mode</h3>
+<div class="outline-text-3" id="text-orgc66c10c">
 <p>
 Use <code>auto-fill-mode</code> only for comments and only with programming buffers
 </p>
@@ -804,9 +804,9 @@ Use <code>auto-fill-mode</code> only for comments and only with programming buff
 </div>
 </div>
 </div>
-<div id="outline-container-org01d7e92" class="outline-3">
-<h3 id="org01d7e92">Load PATH environment</h3>
-<div class="outline-text-3" id="text-org01d7e92">
+<div id="outline-container-org6209927" class="outline-3">
+<h3 id="org6209927">Load PATH environment</h3>
+<div class="outline-text-3" id="text-org6209927">
 <p>
 <code>exec-path-from-shell</code> by default uses <code>("-l" "-i")</code> when starts a new shell to get the <code>PATH</code>, <code>-i</code> option was removed to open a non interactive shell so it can be faster at startup.
 </p>
@@ -824,9 +824,9 @@ Use <code>auto-fill-mode</code> only for comments and only with programming buff
 </div>
 </div>
 </div>
-<div id="outline-container-org9631bc6" class="outline-3">
-<h3 id="org9631bc6">Editorconfig</h3>
-<div class="outline-text-3" id="text-org9631bc6">
+<div id="outline-container-orgdff20ff" class="outline-3">
+<h3 id="orgdff20ff">Editorconfig</h3>
+<div class="outline-text-3" id="text-orgdff20ff">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> editorconfig
   <span class="org-builtin">:ensure</span> nil
@@ -836,9 +836,9 @@ Use <code>auto-fill-mode</code> only for comments and only with programming buff
 </div>
 </div>
 </div>
-<div id="outline-container-orgbd56a79" class="outline-3">
-<h3 id="orgbd56a79">Snippets</h3>
-<div class="outline-text-3" id="text-orgbd56a79">
+<div id="outline-container-org31d8407" class="outline-3">
+<h3 id="org31d8407">Snippets</h3>
+<div class="outline-text-3" id="text-org31d8407">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> yasnippet
   <span class="org-builtin">:ensure</span> t
@@ -854,9 +854,9 @@ Use <code>auto-fill-mode</code> only for comments and only with programming buff
 </div>
 </div>
 </div>
-<div id="outline-container-org907f473" class="outline-3">
-<h3 id="org907f473">Highlight thing</h3>
-<div class="outline-text-3" id="text-org907f473">
+<div id="outline-container-orge55c33f" class="outline-3">
+<h3 id="orge55c33f">Highlight thing</h3>
+<div class="outline-text-3" id="text-orge55c33f">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> highlight-thing
   <span class="org-builtin">:ensure</span> t
@@ -866,9 +866,9 @@ Use <code>auto-fill-mode</code> only for comments and only with programming buff
 </div>
 </div>
 </div>
-<div id="outline-container-orgfe2a55d" class="outline-3">
-<h3 id="orgfe2a55d">Various changes</h3>
-<div class="outline-text-3" id="text-orgfe2a55d">
+<div id="outline-container-orgdf2cc3b" class="outline-3">
+<h3 id="orgdf2cc3b">Various changes</h3>
+<div class="outline-text-3" id="text-orgdf2cc3b">
 <p>
 Disable lock files
 </p>
@@ -879,9 +879,9 @@ Disable lock files
 </div>
 </div>
 </div>
-<div id="outline-container-orgfca5835" class="outline-3">
-<h3 id="orgfca5835">Reformatter</h3>
-<div class="outline-text-3" id="text-orgfca5835">
+<div id="outline-container-org693ba7f" class="outline-3">
+<h3 id="org693ba7f">Reformatter</h3>
+<div class="outline-text-3" id="text-org693ba7f">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> reformatter
   <span class="org-builtin">:ensure</span> t
@@ -890,9 +890,9 @@ Disable lock files
 </div>
 </div>
 </div>
-<div id="outline-container-org8b1508e" class="outline-3">
-<h3 id="org8b1508e">Hydra for major modes</h3>
-<div class="outline-text-3" id="text-org8b1508e">
+<div id="outline-container-orge5a59f3" class="outline-3">
+<h3 id="orge5a59f3">Hydra for major modes</h3>
+<div class="outline-text-3" id="text-orge5a59f3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> major-mode-hydra
   <span class="org-comment-delimiter">;; </span><span class="org-comment">we need to this to be installed before continuing because we need
@@ -912,9 +912,9 @@ Disable lock files
 </div>
 </div>
 </div>
-<div id="outline-container-org7fb5e8c" class="outline-3">
-<h3 id="org7fb5e8c">Vterm</h3>
-<div class="outline-text-3" id="text-org7fb5e8c">
+<div id="outline-container-orga9f8007" class="outline-3">
+<h3 id="orga9f8007">Vterm</h3>
+<div class="outline-text-3" id="text-orga9f8007">
 <p>
 Function to search into zsh history
 </p>
@@ -956,9 +956,9 @@ Function to search into zsh history
 </div>
 </div>
 </div>
-<div id="outline-container-orgcbf9a36" class="outline-3">
-<h3 id="orgcbf9a36">Toggle terminal</h3>
-<div class="outline-text-3" id="text-orgcbf9a36">
+<div id="outline-container-org5f23fef" class="outline-3">
+<h3 id="org5f23fef">Toggle terminal</h3>
+<div class="outline-text-3" id="text-org5f23fef">
 <p>
 <code>'project</code> use always the same terminal per project, this way we avoid to create a new terminal for each call to <code>vterm-toggle</code>.
 <code>'reset-window-configration</code> yes, it's suppose to be <code>configration</code>, for some reason it was defined like this instead of <code>configuration</code>
@@ -980,9 +980,9 @@ Also for easy access insert mode is activated right away after vterm is shown
 </div>
 </div>
 </div>
-<div id="outline-container-orgef1cba3" class="outline-3">
-<h3 id="orgef1cba3">Spelling</h3>
-<div class="outline-text-3" id="text-orgef1cba3">
+<div id="outline-container-orgd7d9548" class="outline-3">
+<h3 id="orgd7d9548">Spelling</h3>
+<div class="outline-text-3" id="text-orgd7d9548">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> jit-spell
   <span class="org-builtin">:ensure</span> t
@@ -994,9 +994,9 @@ Also for easy access insert mode is activated right away after vterm is shown
 </div>
 </div>
 </div>
-<div id="outline-container-orgdfa0238" class="outline-3">
-<h3 id="orgdfa0238">iSpell</h3>
-<div class="outline-text-3" id="text-orgdfa0238">
+<div id="outline-container-orgb90b0a5" class="outline-3">
+<h3 id="orgb90b0a5">iSpell</h3>
+<div class="outline-text-3" id="text-orgb90b0a5">
 <p>
 Avoid check spelling in markdown code blocks
 </p>
@@ -1022,9 +1022,9 @@ When editing a commit message <code>ispell</code> should ignore lines that start
 </div>
 </div>
 </div>
-<div id="outline-container-org9fd4f2e" class="outline-3">
-<h3 id="org9fd4f2e">Tree sitter</h3>
-<div class="outline-text-3" id="text-org9fd4f2e">
+<div id="outline-container-orgf3b1264" class="outline-3">
+<h3 id="orgf3b1264">Tree sitter</h3>
+<div class="outline-text-3" id="text-orgf3b1264">
 <p>
 Incremental code parsing for better syntax highlighting
 </p>
@@ -1065,9 +1065,9 @@ Set maximum value for <code>font-locking</code> in <code>treesit</code> native s
 </div>
 </div>
 </div>
-<div id="outline-container-org1dab91c" class="outline-2">
-<h2 id="org1dab91c">Evil</h2>
-<div class="outline-text-2" id="text-org1dab91c">
+<div id="outline-container-org0a21d93" class="outline-2">
+<h2 id="org0a21d93">Evil</h2>
+<div class="outline-text-2" id="text-org0a21d93">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/find-file-under-cursor</span> ()
   <span class="org-doc">"Check it the filepath under cursor is an absolute path otherwise open `</span><span class="org-doc"><span class="org-constant">project-find-file</span></span><span class="org-doc">' and insert the filepath."</span>
@@ -1188,9 +1188,9 @@ Set maximum value for <code>font-locking</code> in <code>treesit</code> native s
 </pre>
 </div>
 </div>
-<div id="outline-container-org4c9a0c1" class="outline-3">
-<h3 id="org4c9a0c1">Evil collection</h3>
-<div class="outline-text-3" id="text-org4c9a0c1">
+<div id="outline-container-org8a5b18a" class="outline-3">
+<h3 id="org8a5b18a">Evil collection</h3>
+<div class="outline-text-3" id="text-org8a5b18a">
 <p>
 Allow to use default terminal keybinding in <code>vterm</code> without losing evil features
 </p>
@@ -1205,13 +1205,13 @@ Allow to use default terminal keybinding in <code>vterm</code> without losing ev
 </div>
 </div>
 </div>
-<div id="outline-container-orga0561a8" class="outline-2">
-<h2 id="orga0561a8">Utils</h2>
-<div class="outline-text-2" id="text-orga0561a8">
+<div id="outline-container-org06d34c0" class="outline-2">
+<h2 id="org06d34c0">Utils</h2>
+<div class="outline-text-2" id="text-org06d34c0">
 </div>
-<div id="outline-container-org0933310" class="outline-3">
-<h3 id="org0933310">Which-key</h3>
-<div class="outline-text-3" id="text-org0933310">
+<div id="outline-container-orgbf2ac77" class="outline-3">
+<h3 id="orgbf2ac77">Which-key</h3>
+<div class="outline-text-3" id="text-orgbf2ac77">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> which-key
   <span class="org-builtin">:ensure</span> nil
@@ -1222,9 +1222,9 @@ Allow to use default terminal keybinding in <code>vterm</code> without losing ev
 </div>
 </div>
 </div>
-<div id="outline-container-org0ce6b85" class="outline-3">
-<h3 id="org0ce6b85">Auto pair</h3>
-<div class="outline-text-3" id="text-org0ce6b85">
+<div id="outline-container-org81c4b6c" class="outline-3">
+<h3 id="org81c4b6c">Auto pair</h3>
+<div class="outline-text-3" id="text-org81c4b6c">
 <p>
 Complete parenthesis, square brackets, etc
 </p>
@@ -1238,9 +1238,9 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-org3cc1a46" class="outline-3">
-<h3 id="org3cc1a46">Restclient</h3>
-<div class="outline-text-3" id="text-org3cc1a46">
+<div id="outline-container-org6b4eb5e" class="outline-3">
+<h3 id="org6b4eb5e">Restclient</h3>
+<div class="outline-text-3" id="text-org6b4eb5e">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/toggle-restclient-follow-redirect</span> ()
   <span class="org-doc">"Toggle follow redirect for the current session."</span>
@@ -1271,9 +1271,9 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-orgb250738" class="outline-3">
-<h3 id="orgb250738">Rainbow delimiters</h3>
-<div class="outline-text-3" id="text-orgb250738">
+<div id="outline-container-org5c54828" class="outline-3">
+<h3 id="org5c54828">Rainbow delimiters</h3>
+<div class="outline-text-3" id="text-org5c54828">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> rainbow-delimiters
   <span class="org-builtin">:ensure</span> t
@@ -1283,9 +1283,9 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-org97b6faa" class="outline-3">
-<h3 id="org97b6faa">XML formatter</h3>
-<div class="outline-text-3" id="text-org97b6faa">
+<div id="outline-container-org43c64b1" class="outline-3">
+<h3 id="org43c64b1">XML formatter</h3>
+<div class="outline-text-3" id="text-org43c64b1">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'reformatter
   (reformatter-define xml-format
@@ -1302,9 +1302,9 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-orgf55561a" class="outline-3">
-<h3 id="orgf55561a">SQL formatter</h3>
-<div class="outline-text-3" id="text-orgf55561a">
+<div id="outline-container-org422318f" class="outline-3">
+<h3 id="org422318f">SQL formatter</h3>
+<div class="outline-text-3" id="text-org422318f">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'reformatter
   (reformatter-define sql-format
@@ -1331,9 +1331,9 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-org22d7d03" class="outline-3">
-<h3 id="org22d7d03">SQL linter using <a href="https://www.sqlfluff.com">sqlfluff</a></h3>
-<div class="outline-text-3" id="text-org22d7d03">
+<div id="outline-container-org0a269d6" class="outline-3">
+<h3 id="org0a269d6">SQL linter using <a href="https://www.sqlfluff.com">sqlfluff</a></h3>
+<div class="outline-text-3" id="text-org0a269d6">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> flymake-sqlfluff
   <span class="org-builtin">:ensure</span> t)
@@ -1342,16 +1342,16 @@ Complete parenthesis, square brackets, etc
 </div>
 </div>
 </div>
-<div id="outline-container-org71b8338" class="outline-2">
-<h2 id="org71b8338">Common packages</h2>
-<div class="outline-text-2" id="text-org71b8338">
+<div id="outline-container-org7ae18bc" class="outline-2">
+<h2 id="org7ae18bc">Common packages</h2>
+<div class="outline-text-2" id="text-org7ae18bc">
 <p>
 Used in every major mode
 </p>
 </div>
-<div id="outline-container-org8fec10b" class="outline-3">
-<h3 id="org8fec10b">Company</h3>
-<div class="outline-text-3" id="text-org8fec10b">
+<div id="outline-container-org2e4fdfb" class="outline-3">
+<h3 id="org2e4fdfb">Company</h3>
+<div class="outline-text-3" id="text-org2e4fdfb">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> company
   <span class="org-builtin">:ensure</span> t
@@ -1367,9 +1367,9 @@ Used in every major mode
 </div>
 </div>
 </div>
-<div id="outline-container-org589be2e" class="outline-3">
-<h3 id="org589be2e">Flymake</h3>
-<div class="outline-text-3" id="text-org589be2e">
+<div id="outline-container-orga4c033b" class="outline-3">
+<h3 id="orga4c033b">Flymake</h3>
+<div class="outline-text-3" id="text-orga4c033b">
 <p>
 Only activate <code>flymake</code> for actual projects and for <code>prog-mode</code>
 </p>
@@ -1390,9 +1390,9 @@ Only activate <code>flymake</code> for actual projects and for <code>prog-mode</
 </div>
 </div>
 </div>
-<div id="outline-container-orgfd45f75" class="outline-3">
-<h3 id="orgfd45f75">Mise</h3>
-<div class="outline-text-3" id="text-orgfd45f75">
+<div id="outline-container-orge6a1d73" class="outline-3">
+<h3 id="orge6a1d73">Mise</h3>
+<div class="outline-text-3" id="text-orge6a1d73">
 <p>
 Handle environment variables per buffer using a <code>mise.toml</code> file.
 </p>
@@ -1421,9 +1421,9 @@ for some reason it mess up with environment variables loading
 </div>
 </div>
 </div>
-<div id="outline-container-orgca40dab" class="outline-3">
-<h3 id="orgca40dab">Cloak mode</h3>
-<div class="outline-text-3" id="text-orgca40dab">
+<div id="outline-container-org6408c8a" class="outline-3">
+<h3 id="org6408c8a">Cloak mode</h3>
+<div class="outline-text-3" id="text-org6408c8a">
 <p>
 Hide values that match regex patterns for <code>restclient</code> files
 </p>
@@ -1441,9 +1441,9 @@ Hide values that match regex patterns for <code>restclient</code> files
 </div>
 </div>
 </div>
-<div id="outline-container-orgca5f4cb" class="outline-3">
-<h3 id="orgca5f4cb">perspective.el</h3>
-<div class="outline-text-3" id="text-orgca5f4cb">
+<div id="outline-container-orgdfdb035" class="outline-3">
+<h3 id="orgdfdb035">perspective.el</h3>
+<div class="outline-text-3" id="text-orgdfdb035">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> perspective
   <span class="org-builtin">:ensure</span> t
@@ -1460,9 +1460,9 @@ Hide values that match regex patterns for <code>restclient</code> files
 </div>
 </div>
 </div>
-<div id="outline-container-org15da0d0" class="outline-3">
-<h3 id="org15da0d0">Project.el</h3>
-<div class="outline-text-3" id="text-org15da0d0">
+<div id="outline-container-org5a3075a" class="outline-3">
+<h3 id="org5a3075a">Project.el</h3>
+<div class="outline-text-3" id="text-org5a3075a">
 <p>
 <code>project.el</code> default prefix is <code>C-x</code>
 </p>
@@ -1559,9 +1559,9 @@ Define helper functions to be used by other packages
 </div>
 </div>
 </div>
-<div id="outline-container-orga251d63" class="outline-3">
-<h3 id="orga251d63">Completion</h3>
-<div class="outline-text-3" id="text-orga251d63">
+<div id="outline-container-orgf646d75" class="outline-3">
+<h3 id="orgf646d75">Completion</h3>
+<div class="outline-text-3" id="text-orgf646d75">
 <p>
 UI for completion
 </p>
@@ -1804,9 +1804,9 @@ Edit grep buffer
 </div>
 </div>
 </div>
-<div id="outline-container-orga166b25" class="outline-2">
-<h2 id="orga166b25">Emacs process list</h2>
-<div class="outline-text-2" id="text-orga166b25">
+<div id="outline-container-orgc6ba1e2" class="outline-2">
+<h2 id="orgc6ba1e2">Emacs process list</h2>
+<div class="outline-text-2" id="text-orgc6ba1e2">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/kill-emacs-process</span> ()
   <span class="org-doc">"Show a list of current Emacs processes and kill the selected one."</span>
@@ -1821,9 +1821,9 @@ Edit grep buffer
 </div>
 </div>
 </div>
-<div id="outline-container-org2be93db" class="outline-2">
-<h2 id="org2be93db">Git backup</h2>
-<div class="outline-text-2" id="text-org2be93db">
+<div id="outline-container-org1d7083d" class="outline-2">
+<h2 id="org1d7083d">Git backup</h2>
+<div class="outline-text-2" id="text-org1d7083d">
 <p>
 Save a backup on every save, also allow to recover any version of a file
 </p>
@@ -1871,9 +1871,9 @@ Save a backup on every save, also allow to recover any version of a file
 </div>
 </div>
 </div>
-<div id="outline-container-org9433899" class="outline-2">
-<h2 id="org9433899">Meme</h2>
-<div class="outline-text-2" id="text-org9433899">
+<div id="outline-container-org9116805" class="outline-2">
+<h2 id="org9116805">Meme</h2>
+<div class="outline-text-2" id="text-org9116805">
 <p>
 Create memes from a file or the macOS clipboard in a graphical editor with a live
 preview. ImageMagick is only required when saving the result to a format other than SVG.
@@ -1910,9 +1910,9 @@ preview. ImageMagick is only required when saving the result to a format other t
 </div>
 </div>
 </div>
-<div id="outline-container-orgacc4787" class="outline-2">
-<h2 id="orgacc4787">Orgmode</h2>
-<div class="outline-text-2" id="text-orgacc4787">
+<div id="outline-container-orge32ffcc" class="outline-2">
+<h2 id="orge32ffcc">Orgmode</h2>
+<div class="outline-text-2" id="text-orge32ffcc">
 <p>
 Configured variables:
 </p>
@@ -2034,9 +2034,9 @@ Fix error with <code>TAB</code> in <code>evil-mode</code> in <code>org-mode</cod
 </pre>
 </div>
 </div>
-<div id="outline-container-org3b5560b" class="outline-3">
-<h3 id="org3b5560b">Org typst</h3>
-<div class="outline-text-3" id="text-org3b5560b">
+<div id="outline-container-org2316051" class="outline-3">
+<h3 id="org2316051">Org typst</h3>
+<div class="outline-text-3" id="text-org2316051">
 <p>
 Allow to export to PDF using <code>typst</code> instead of <code>latex</code>
 </p>
@@ -2049,9 +2049,9 @@ Allow to export to PDF using <code>typst</code> instead of <code>latex</code>
 </div>
 </div>
 </div>
-<div id="outline-container-org2478a1e" class="outline-3">
-<h3 id="org2478a1e">Org modern</h3>
-<div class="outline-text-3" id="text-org2478a1e">
+<div id="outline-container-org3063c9c" class="outline-3">
+<h3 id="org3063c9c">Org modern</h3>
+<div class="outline-text-3" id="text-org3063c9c">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> org-modern
   <span class="org-builtin">:ensure</span> t
@@ -2063,9 +2063,9 @@ Allow to export to PDF using <code>typst</code> instead of <code>latex</code>
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa3b6e9" class="outline-3">
-<h3 id="orgfa3b6e9">Org tree slide</h3>
-<div class="outline-text-3" id="text-orgfa3b6e9">
+<div id="outline-container-org4e1fcbf" class="outline-3">
+<h3 id="org4e1fcbf">Org tree slide</h3>
+<div class="outline-text-3" id="text-org4e1fcbf">
 <p>
 A tool to show org file as an slideshow
 </p>
@@ -2111,9 +2111,9 @@ Some tweaks to have a better looking while presenting slides
 </div>
 </div>
 </div>
-<div id="outline-container-org3870a11" class="outline-2">
-<h2 id="org3870a11">Denote</h2>
-<div class="outline-text-2" id="text-org3870a11">
+<div id="outline-container-org496baee" class="outline-2">
+<h2 id="org496baee">Denote</h2>
+<div class="outline-text-2" id="text-org496baee">
 <p>
 Note taking using <code>denote</code>
 </p>
@@ -2133,9 +2133,9 @@ Note taking using <code>denote</code>
 </div>
 </div>
 </div>
-<div id="outline-container-orge781af5" class="outline-2">
-<h2 id="orge781af5">Typst</h2>
-<div class="outline-text-2" id="text-orge781af5">
+<div id="outline-container-orgf6ef48e" class="outline-2">
+<h2 id="orgf6ef48e">Typst</h2>
+<div class="outline-text-2" id="text-orgf6ef48e">
 <p>
 Define formatter helpers using <code>typstyle</code>
 </p>
@@ -2180,13 +2180,13 @@ Set up LSP
 </div>
 </div>
 </div>
-<div id="outline-container-org558a479" class="outline-2">
-<h2 id="org558a479">Git</h2>
-<div class="outline-text-2" id="text-org558a479">
+<div id="outline-container-org3fd1177" class="outline-2">
+<h2 id="org3fd1177">Git</h2>
+<div class="outline-text-2" id="text-org3fd1177">
 </div>
-<div id="outline-container-orgb34cf0d" class="outline-3">
-<h3 id="orgb34cf0d">Git-link</h3>
-<div class="outline-text-3" id="text-orgb34cf0d">
+<div id="outline-container-org7fd24e4" class="outline-3">
+<h3 id="org7fd24e4">Git-link</h3>
+<div class="outline-text-3" id="text-org7fd24e4">
 <p>
 Open selected region in remote repo page
 </p>
@@ -2200,9 +2200,9 @@ Open selected region in remote repo page
 </div>
 </div>
 </div>
-<div id="outline-container-org07d1edd" class="outline-3">
-<h3 id="org07d1edd">Git modes</h3>
-<div class="outline-text-3" id="text-org07d1edd">
+<div id="outline-container-orgbc289ff" class="outline-3">
+<h3 id="orgbc289ff">Git modes</h3>
+<div class="outline-text-3" id="text-orgbc289ff">
 <p>
 This pacakge includes <code>gitignore-mode</code>, <code>gitconfig-mode</code> and <code>gitattributes-mode</code>
 </p>
@@ -2215,9 +2215,9 @@ This pacakge includes <code>gitignore-mode</code>, <code>gitconfig-mode</code> a
 </div>
 </div>
 </div>
-<div id="outline-container-orgdeb45c5" class="outline-3">
-<h3 id="orgdeb45c5">Transient</h3>
-<div class="outline-text-3" id="text-orgdeb45c5">
+<div id="outline-container-org54e45d5" class="outline-3">
+<h3 id="org54e45d5">Transient</h3>
+<div class="outline-text-3" id="text-org54e45d5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> transient
   <span class="org-builtin">:ensure</span> nil
@@ -2227,9 +2227,9 @@ This pacakge includes <code>gitignore-mode</code>, <code>gitconfig-mode</code> a
 </div>
 </div>
 </div>
-<div id="outline-container-orgb175866" class="outline-3">
-<h3 id="orgb175866">JJ</h3>
-<div class="outline-text-3" id="text-orgb175866">
+<div id="outline-container-orgd44c6c0" class="outline-3">
+<h3 id="orgd44c6c0">JJ</h3>
+<div class="outline-text-3" id="text-orgd44c6c0">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> jj-mode
   <span class="org-builtin">:ensure</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"bolivier/jj-mode.el"</span>)
@@ -2241,9 +2241,9 @@ This pacakge includes <code>gitignore-mode</code>, <code>gitconfig-mode</code> a
 </div>
 </div>
 </div>
-<div id="outline-container-org3814485" class="outline-3">
-<h3 id="org3814485">Magit</h3>
-<div class="outline-text-3" id="text-org3814485">
+<div id="outline-container-org24c526e" class="outline-3">
+<h3 id="org24c526e">Magit</h3>
+<div class="outline-text-3" id="text-org24c526e">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/magit-blame-quit</span> ()
   <span class="org-doc">"Restore evil state after magit blame mode is closed."</span>
@@ -2265,9 +2265,9 @@ This pacakge includes <code>gitignore-mode</code>, <code>gitconfig-mode</code> a
 </div>
 </div>
 </div>
-<div id="outline-container-org83be57d" class="outline-3">
-<h3 id="org83be57d">Magit delta</h3>
-<div class="outline-text-3" id="text-org83be57d">
+<div id="outline-container-orga8755a2" class="outline-3">
+<h3 id="orga8755a2">Magit delta</h3>
+<div class="outline-text-3" id="text-orga8755a2">
 <p>
 Use <code>delta</code> tool to show diffs in magit
 </p>
@@ -2291,9 +2291,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-org1040baf" class="outline-3">
-<h3 id="org1040baf">Git diff-hl</h3>
-<div class="outline-text-3" id="text-org1040baf">
+<div id="outline-container-org6230c05" class="outline-3">
+<h3 id="org6230c05">Git diff-hl</h3>
+<div class="outline-text-3" id="text-org6230c05">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> diff-hl
   <span class="org-builtin">:ensure</span> t
@@ -2313,9 +2313,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-org78e04da" class="outline-3">
-<h3 id="org78e04da">Timemachine</h3>
-<div class="outline-text-3" id="text-org78e04da">
+<div id="outline-container-org1881dd0" class="outline-3">
+<h3 id="org1881dd0">Timemachine</h3>
+<div class="outline-text-3" id="text-org1881dd0">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> git-timemachine
   <span class="org-builtin">:ensure</span> t
@@ -2325,9 +2325,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-org2336afb" class="outline-3">
-<h3 id="org2336afb">Gist</h3>
-<div class="outline-text-3" id="text-org2336afb">
+<div id="outline-container-org142716c" class="outline-3">
+<h3 id="org142716c">Gist</h3>
+<div class="outline-text-3" id="text-org142716c">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/gist</span> ()
   <span class="org-doc">"Create a public gist."</span>
@@ -2388,9 +2388,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-orgfc2037a" class="outline-3">
-<h3 id="orgfc2037a">Linkode</h3>
-<div class="outline-text-3" id="text-orgfc2037a">
+<div id="outline-container-org63a7560" class="outline-3">
+<h3 id="org63a7560">Linkode</h3>
+<div class="outline-text-3" id="text-org63a7560">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> linkode
   <span class="org-builtin">:ensure</span> t
@@ -2400,13 +2400,13 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-orgc204c3b" class="outline-2">
-<h2 id="orgc204c3b">Web</h2>
-<div class="outline-text-2" id="text-orgc204c3b">
+<div id="outline-container-org2764c66" class="outline-2">
+<h2 id="org2764c66">Web</h2>
+<div class="outline-text-2" id="text-org2764c66">
 </div>
-<div id="outline-container-org1ebabd5" class="outline-3">
-<h3 id="org1ebabd5">Web mode</h3>
-<div class="outline-text-3" id="text-org1ebabd5">
+<div id="outline-container-org8979671" class="outline-3">
+<h3 id="org8979671">Web mode</h3>
+<div class="outline-text-3" id="text-org8979671">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/web-mode-hook</span> ()
   (emmet-mode)
@@ -2427,9 +2427,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-org255a358" class="outline-3">
-<h3 id="org255a358">Emmet</h3>
-<div class="outline-text-3" id="text-org255a358">
+<div id="outline-container-org1779472" class="outline-3">
+<h3 id="org1779472">Emmet</h3>
+<div class="outline-text-3" id="text-org1779472">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> emmet-mode
   <span class="org-builtin">:ensure</span> t
@@ -2438,9 +2438,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-orgc50ec45" class="outline-3">
-<h3 id="orgc50ec45">CSS mode</h3>
-<div class="outline-text-3" id="text-orgc50ec45">
+<div id="outline-container-orgd0259e0" class="outline-3">
+<h3 id="orgd0259e0">CSS mode</h3>
+<div class="outline-text-3" id="text-orgd0259e0">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> css-ts-mode
   <span class="org-builtin">:ensure</span> nil
@@ -2463,9 +2463,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-orgde1b02b" class="outline-3">
-<h3 id="orgde1b02b">Rainbow</h3>
-<div class="outline-text-3" id="text-orgde1b02b">
+<div id="outline-container-org66aa7cb" class="outline-3">
+<h3 id="org66aa7cb">Rainbow</h3>
+<div class="outline-text-3" id="text-org66aa7cb">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> rainbow-mode
   <span class="org-builtin">:ensure</span> t
@@ -2479,9 +2479,9 @@ Use <code>delta</code> tool to show diffs in magit
 </div>
 </div>
 </div>
-<div id="outline-container-orgecf0d8c" class="outline-2">
-<h2 id="orgecf0d8c">Telegram</h2>
-<div class="outline-text-2" id="text-orgecf0d8c">
+<div id="outline-container-org8d7ac84" class="outline-2">
+<h2 id="org8d7ac84">Telegram</h2>
+<div class="outline-text-2" id="text-org8d7ac84">
 <p>
 In case on error when compiling <code>tdlib</code> the first time we need to specify where it's installed, for <code>macOS</code> we can specify:
 </p>
@@ -2522,9 +2522,9 @@ The last part can change depending of the version installed
 </div>
 </div>
 </div>
-<div id="outline-container-orge462b04" class="outline-2">
-<h2 id="orge462b04">Miscellaneous</h2>
-<div class="outline-text-2" id="text-orge462b04">
+<div id="outline-container-org016c3be" class="outline-2">
+<h2 id="org016c3be">Miscellaneous</h2>
+<div class="outline-text-2" id="text-org016c3be">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> writeroom-mode
   <span class="org-builtin">:ensure</span> t
@@ -2763,7 +2763,7 @@ Start an OpenCode Go chat about a selection. Store the API key from
 <a href="https://opencode.ai/console">OpenCode Console</a> in <code>~/.authinfo.gpg</code> (outside the dotfiles repo):
 </p>
 
-<pre class="example" id="org8561a39">
+<pre class="example" id="orgc03324b">
 machine opencode.ai login apikey password YOUR_OPENCODE_GO_KEY
 </pre>
 
@@ -2879,9 +2879,9 @@ websockets client
 </div>
 </div>
 </div>
-<div id="outline-container-orge5f5517" class="outline-2">
-<h2 id="orge5f5517">LSP</h2>
-<div class="outline-text-2" id="text-orge5f5517">
+<div id="outline-container-org468b4a8" class="outline-2">
+<h2 id="org468b4a8">LSP</h2>
+<div class="outline-text-2" id="text-org468b4a8">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> eglot
   <span class="org-builtin">:defer</span> t
@@ -2942,13 +2942,13 @@ Start a <code>expert</code> process and listen on a random port
 </div>
 </div>
 </div>
-<div id="outline-container-org8e72d71" class="outline-2">
-<h2 id="org8e72d71">Programming languages</h2>
-<div class="outline-text-2" id="text-org8e72d71">
+<div id="outline-container-orge614c97" class="outline-2">
+<h2 id="orge614c97">Programming languages</h2>
+<div class="outline-text-2" id="text-orge614c97">
 </div>
-<div id="outline-container-org3597af0" class="outline-3">
-<h3 id="org3597af0">Shell scripts</h3>
-<div class="outline-text-3" id="text-org3597af0">
+<div id="outline-container-org2f30250" class="outline-3">
+<h3 id="org2f30250">Shell scripts</h3>
+<div class="outline-text-3" id="text-org2f30250">
 <p>
 Bash formatter using <code>shfmt</code>
 </p>
@@ -2971,9 +2971,9 @@ Bash formatter using <code>shfmt</code>
 </div>
 </div>
 </div>
-<div id="outline-container-org1b69335" class="outline-3">
-<h3 id="org1b69335">C</h3>
-<div class="outline-text-3" id="text-org1b69335">
+<div id="outline-container-orgf73dda2" class="outline-3">
+<h3 id="orgf73dda2">C</h3>
+<div class="outline-text-3" id="text-orgf73dda2">
 <p>
 <code>clang-format</code> is required for this, we can install it with <code>brew install clang-format</code>
 </p>
@@ -3009,9 +3009,9 @@ Bash formatter using <code>shfmt</code>
 </div>
 </div>
 </div>
-<div id="outline-container-org962ed02" class="outline-3">
-<h3 id="org962ed02">Python</h3>
-<div class="outline-text-3" id="text-org962ed02">
+<div id="outline-container-org809d44b" class="outline-3">
+<h3 id="org809d44b">Python</h3>
+<div class="outline-text-3" id="text-org809d44b">
 <p>
 For LSP support one of <code>ty</code>, <code>pyrefly</code> or <code>pyright</code> is required
 </p>
@@ -3114,9 +3114,9 @@ Show a list of the available django commands and run the selected one using a co
 </div>
 </div>
 </div>
-<div id="outline-container-orgdb9dd80" class="outline-3">
-<h3 id="orgdb9dd80">Erlang</h3>
-<div class="outline-text-3" id="text-orgdb9dd80">
+<div id="outline-container-orgd391784" class="outline-3">
+<h3 id="orgd391784">Erlang</h3>
+<div class="outline-text-3" id="text-orgd391784">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> erlang-ts-mode
   <span class="org-builtin">:ensure</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"sebastiw/erlang-ts-mode"</span>)
@@ -3125,13 +3125,13 @@ Show a list of the available django commands and run the selected one using a co
 </div>
 </div>
 </div>
-<div id="outline-container-org4f866c8" class="outline-3">
-<h3 id="org4f866c8">Elixir</h3>
-<div class="outline-text-3" id="text-org4f866c8">
+<div id="outline-container-orgea23203" class="outline-3">
+<h3 id="orgea23203">Elixir</h3>
+<div class="outline-text-3" id="text-orgea23203">
 </div>
-<div id="outline-container-org11d0ba9" class="outline-4">
-<h4 id="org11d0ba9">LSP server building</h4>
-<div class="outline-text-4" id="text-org11d0ba9">
+<div id="outline-container-orgca74f19" class="outline-4">
+<h4 id="orgca74f19">LSP server building</h4>
+<div class="outline-text-4" id="text-orgca74f19">
 <p>
 To have support for LSP we need to compile <a href="https://github.com/elixir-lang/expert">expert</a> and setup the generated release into <code>eglot-server-programs</code>.
 </p>
@@ -3153,9 +3153,9 @@ Install with <code>just install</code>
 </p>
 </div>
 </div>
-<div id="outline-container-orgb0eea80" class="outline-4">
-<h4 id="orgb0eea80">Compilation integration</h4>
-<div class="outline-text-4" id="text-orgb0eea80">
+<div id="outline-container-orgf14b24a" class="outline-4">
+<h4 id="orgf14b24a">Compilation integration</h4>
+<div class="outline-text-4" id="text-orgf14b24a">
 <p>
 Add regex to match <code>mix test</code> execution output and be able to navigate between errors.
 </p>
@@ -3168,9 +3168,9 @@ Add regex to match <code>mix test</code> execution output and be able to navigat
 </div>
 </div>
 </div>
-<div id="outline-container-org8e90b94" class="outline-4">
-<h4 id="org8e90b94">Config</h4>
-<div class="outline-text-4" id="text-org8e90b94">
+<div id="outline-container-org904d4f3" class="outline-4">
+<h4 id="org904d4f3">Config</h4>
+<div class="outline-text-4" id="text-org904d4f3">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'reformatter
   (reformatter-define elixir-format
@@ -3324,9 +3324,9 @@ Custom functions to run elixir tests.
 </div>
 </div>
 </div>
-<div id="outline-container-org0529c9c" class="outline-3">
-<h3 id="org0529c9c">LFE</h3>
-<div class="outline-text-3" id="text-org0529c9c">
+<div id="outline-container-org9343f52" class="outline-3">
+<h3 id="org9343f52">LFE</h3>
+<div class="outline-text-3" id="text-org9343f52">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> lfe-mode
   <span class="org-builtin">:ensure</span> t
@@ -3344,9 +3344,9 @@ Custom functions to run elixir tests.
 </div>
 </div>
 </div>
-<div id="outline-container-org9ec2252" class="outline-3">
-<h3 id="org9ec2252">Elm</h3>
-<div class="outline-text-3" id="text-org9ec2252">
+<div id="outline-container-orgef17714" class="outline-3">
+<h3 id="orgef17714">Elm</h3>
+<div class="outline-text-3" id="text-orgef17714">
 <p>
 Install Elm
 </p>
@@ -3371,9 +3371,9 @@ Install Elm
 </div>
 </div>
 </div>
-<div id="outline-container-org72d372b" class="outline-3">
-<h3 id="org72d372b">Haskell</h3>
-<div class="outline-text-3" id="text-org72d372b">
+<div id="outline-container-org213d85f" class="outline-3">
+<h3 id="org213d85f">Haskell</h3>
+<div class="outline-text-3" id="text-org213d85f">
 <p>
 Install haskell binaries <code>hlint</code> and <code>hindent</code> and make sure <code>~/.local/bin/</code> is loaded in <code>PATH</code>.
 </p>
@@ -3415,9 +3415,9 @@ stack install hindent
 </div>
 </div>
 </div>
-<div id="outline-container-org3e23ae3" class="outline-3">
-<h3 id="org3e23ae3">Lua</h3>
-<div class="outline-text-3" id="text-org3e23ae3">
+<div id="outline-container-orge9af753" class="outline-3">
+<h3 id="orge9af753">Lua</h3>
+<div class="outline-text-3" id="text-orge9af753">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> lua-ts-mode
   <span class="org-builtin">:ensure</span> nil
@@ -3446,9 +3446,9 @@ Define formatter using <a href="https://github.com/JohnnyMorganz/StyLua">StyLua<
 </div>
 </div>
 </div>
-<div id="outline-container-orgfadc6cc" class="outline-3">
-<h3 id="orgfadc6cc">Java</h3>
-<div class="outline-text-3" id="text-orgfadc6cc">
+<div id="outline-container-org0ac7b0f" class="outline-3">
+<h3 id="org0ac7b0f">Java</h3>
+<div class="outline-text-3" id="text-org0ac7b0f">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> java-ts-mode
   <span class="org-builtin">:ensure</span> nil
@@ -3474,9 +3474,9 @@ Define formatter using <a href="https://github.com/JohnnyMorganz/StyLua">StyLua<
 </div>
 </div>
 </div>
-<div id="outline-container-org2ce17d0" class="outline-3">
-<h3 id="org2ce17d0">Javascript</h3>
-<div class="outline-text-3" id="text-org2ce17d0">
+<div id="outline-container-orgd30aac0" class="outline-3">
+<h3 id="orgd30aac0">Javascript</h3>
+<div class="outline-text-3" id="text-orgd30aac0">
 <p>
 Linter using <a href="https://biomejs.dev">biome</a>
 </p>
@@ -3500,9 +3500,9 @@ Linter using <a href="https://biomejs.dev">biome</a>
 </pre>
 </div>
 </div>
-<div id="outline-container-org02bd597" class="outline-4">
-<h4 id="org02bd597">Formattter</h4>
-<div class="outline-text-4" id="text-org02bd597">
+<div id="outline-container-orgb2cf085" class="outline-4">
+<h4 id="orgb2cf085">Formattter</h4>
+<div class="outline-text-4" id="text-orgb2cf085">
 <p>
 We need to use <code>--stdin-file-path a.js</code> to tell <code>biome</code> to use <code>stdin</code>.
 </p>
@@ -3522,9 +3522,9 @@ We need to use <code>--stdin-file-path a.js</code> to tell <code>biome</code> to
 </div>
 </div>
 </div>
-<div id="outline-container-org1f4de53" class="outline-3">
-<h3 id="org1f4de53">Typescript</h3>
-<div class="outline-text-3" id="text-org1f4de53">
+<div id="outline-container-orgb771a32" class="outline-3">
+<h3 id="orgb771a32">Typescript</h3>
+<div class="outline-text-3" id="text-orgb771a32">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> typescript-ts-mode
   <span class="org-builtin">:ensure</span> nil
@@ -3539,9 +3539,9 @@ We need to use <code>--stdin-file-path a.js</code> to tell <code>biome</code> to
 </div>
 </div>
 </div>
-<div id="outline-container-org810e6ee" class="outline-3">
-<h3 id="org810e6ee">Svelte</h3>
-<div class="outline-text-3" id="text-org810e6ee">
+<div id="outline-container-org9f3cd03" class="outline-3">
+<h3 id="org9f3cd03">Svelte</h3>
+<div class="outline-text-3" id="text-org9f3cd03">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">use-package</span> svelte-ts-mode
   <span class="org-builtin">:ensure</span> (<span class="org-builtin">:host</span> github <span class="org-builtin">:repo</span> <span class="org-string">"leafOfTree/svelte-ts-mode"</span>)
@@ -3556,9 +3556,9 @@ after installation run <code>M-x treesit-install-language-grammer</code> to comp
 </p>
 </div>
 </div>
-<div id="outline-container-org670345b" class="outline-3">
-<h3 id="org670345b">Swift</h3>
-<div class="outline-text-3" id="text-org670345b">
+<div id="outline-container-orgf242cc5" class="outline-3">
+<h3 id="orgf242cc5">Swift</h3>
+<div class="outline-text-3" id="text-orgf242cc5">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'reformatter
   (reformatter-define swift-format
@@ -3575,9 +3575,9 @@ after installation run <code>M-x treesit-install-language-grammer</code> to comp
 </div>
 </div>
 </div>
-<div id="outline-container-orga45dd3d" class="outline-3">
-<h3 id="orga45dd3d">Zig</h3>
-<div class="outline-text-3" id="text-orga45dd3d">
+<div id="outline-container-orgbb51c1d" class="outline-3">
+<h3 id="orgbb51c1d">Zig</h3>
+<div class="outline-text-3" id="text-orgbb51c1d">
 <p>
 After loading this configuration, run <code>M-x treesit-install-language-grammar RET zig RET</code> to install
 the Zig grammar from the configured <code>tree-sitter-grammars</code> repository. Reopen Zig buffers afterward.
@@ -3615,9 +3615,9 @@ The grammar repository is overridden below until <a href="https://github.com/ren
 </div>
 </div>
 </div>
-<div id="outline-container-org999257b" class="outline-3">
-<h3 id="org999257b">Odin</h3>
-<div class="outline-text-3" id="text-org999257b">
+<div id="outline-container-orgc41bbeb" class="outline-3">
+<h3 id="orgc41bbeb">Odin</h3>
+<div class="outline-text-3" id="text-orgc41bbeb">
 <p>
 To compile grammar we need to run <code>M-x treesit-install-language-grammar</code>
 </p>
@@ -3649,9 +3649,9 @@ To compile grammar we need to run <code>M-x treesit-install-language-grammar</co
 </div>
 </div>
 </div>
-<div id="outline-container-org29aec2d" class="outline-3">
-<h3 id="org29aec2d">Rust</h3>
-<div class="outline-text-3" id="text-org29aec2d">
+<div id="outline-container-orga6f196c" class="outline-3">
+<h3 id="orga6f196c">Rust</h3>
+<div class="outline-text-3" id="text-orga6f196c">
 <p>
 Install rust analyzer, this should be installed when <code>rustup-init</code> is executed but in case is not we can execute:
 </p>
@@ -3744,9 +3744,9 @@ Install rust source code, it is required by <code>rust-analyzer</code>, in case 
 </div>
 </div>
 </div>
-<div id="outline-container-org86c9f90" class="outline-3">
-<h3 id="org86c9f90">Golang</h3>
-<div class="outline-text-3" id="text-org86c9f90">
+<div id="outline-container-org5b3cede" class="outline-3">
+<h3 id="org5b3cede">Golang</h3>
+<div class="outline-text-3" id="text-org5b3cede">
 <p>
 Install dependencies: goimports
 </p>
@@ -3797,9 +3797,9 @@ Install <code>gopls</code> to have LSP support using eglot
 </div>
 </div>
 </div>
-<div id="outline-container-orgfa3d4c6" class="outline-3">
-<h3 id="orgfa3d4c6">Common lisp</h3>
-<div class="outline-text-3" id="text-orgfa3d4c6">
+<div id="outline-container-org677b1fb" class="outline-3">
+<h3 id="org677b1fb">Common lisp</h3>
+<div class="outline-text-3" id="text-org677b1fb">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defconst</span> <span class="org-variable-name">inferior-lisp-program</span> (executable-find <span class="org-string">"sbcl"</span>))
 
@@ -3810,9 +3810,9 @@ Install <code>gopls</code> to have LSP support using eglot
 </div>
 </div>
 </div>
-<div id="outline-container-org2df87b8" class="outline-3">
-<h3 id="org2df87b8">Clojure</h3>
-<div class="outline-text-3" id="text-org2df87b8">
+<div id="outline-container-orgfeb8524" class="outline-3">
+<h3 id="orgfeb8524">Clojure</h3>
+<div class="outline-text-3" id="text-orgfeb8524">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/clj-format-code</span> ()
   <span class="org-doc">"Format clojure code using cider commands."</span>
@@ -3849,9 +3849,9 @@ Install <code>gopls</code> to have LSP support using eglot
 </div>
 </div>
 </div>
-<div id="outline-container-orgaa62bbb" class="outline-3">
-<h3 id="orgaa62bbb">Emacs lisp</h3>
-<div class="outline-text-3" id="text-orgaa62bbb">
+<div id="outline-container-org7650087" class="outline-3">
+<h3 id="org7650087">Emacs lisp</h3>
+<div class="outline-text-3" id="text-org7650087">
 <p>
 Disable indentation with tabs for <code>emacs-lisp-mode</code>
 </p>
@@ -3885,9 +3885,9 @@ Enable flymake
 </div>
 </div>
 </div>
-<div id="outline-container-orgab898ee" class="outline-3">
-<h3 id="orgab898ee">Dart</h3>
-<div class="outline-text-3" id="text-orgab898ee">
+<div id="outline-container-org53e1705" class="outline-3">
+<h3 id="org53e1705">Dart</h3>
+<div class="outline-text-3" id="text-org53e1705">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">with-eval-after-load</span> 'reformatter
   (reformatter-define dart-format
@@ -3912,9 +3912,9 @@ Enable flymake
 </pre>
 </div>
 </div>
-<div id="outline-container-orgf3d1e75" class="outline-4">
-<h4 id="orgf3d1e75">Flutter</h4>
-<div class="outline-text-4" id="text-orgf3d1e75">
+<div id="outline-container-org7446f39" class="outline-4">
+<h4 id="org7446f39">Flutter</h4>
+<div class="outline-text-4" id="text-org7446f39">
 <div class="org-src-container">
 <pre class="src src-emacs-lisp">(<span class="org-keyword">defun</span> <span class="org-function-name">my/flutter-goto-logs-buffer</span>()
   <span class="org-doc">"Go to buffer logs buffer."</span>
@@ -3944,16 +3944,16 @@ Enable flymake
 </div>
 </div>
 </div>
-<div id="outline-container-org60edc04" class="outline-2">
-<h2 id="org60edc04">Writing</h2>
-<div class="outline-text-2" id="text-org60edc04">
+<div id="outline-container-org3349516" class="outline-2">
+<h2 id="org3349516">Writing</h2>
+<div class="outline-text-2" id="text-org3349516">
 <p>
 Custom functions to speed up writing process
 </p>
 </div>
-<div id="outline-container-org07ada8a" class="outline-3">
-<h3 id="org07ada8a">Hugo</h3>
-<div class="outline-text-3" id="text-org07ada8a">
+<div id="outline-container-org16b363c" class="outline-3">
+<h3 id="org16b363c">Hugo</h3>
+<div class="outline-text-3" id="text-org16b363c">
 <p>
 Insert <code>org-link</code> image using clipboard value, if the current file is <code>blog/demo.org</code> it will place the resulting image into <code>static/images/blog/demo/image.png</code>.
 </p>
@@ -3994,9 +3994,9 @@ Insert docsy link
 </div>
 </div>
 </div>
-<div id="outline-container-org92f8310" class="outline-2">
-<h2 id="org92f8310">Custom functions</h2>
-<div class="outline-text-2" id="text-org92f8310">
+<div id="outline-container-org2c8a4b4" class="outline-2">
+<h2 id="org2c8a4b4">Custom functions</h2>
+<div class="outline-text-2" id="text-org2c8a4b4">
 <p>
 Simple bookmarks management
 </p>
@@ -4276,9 +4276,9 @@ Copy json text from clipboard in a new buffer and format it
 </pre>
 </div>
 </div>
-<div id="outline-container-org37d8859" class="outline-3">
-<h3 id="org37d8859">MacOS</h3>
-<div class="outline-text-3" id="text-org37d8859">
+<div id="outline-container-orga10c9c5" class="outline-3">
+<h3 id="orga10c9c5">MacOS</h3>
+<div class="outline-text-3" id="text-orga10c9c5">
 <p>
 Functions to open Finder using current file or current project.
 </p>

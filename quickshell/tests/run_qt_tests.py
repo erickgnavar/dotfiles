@@ -164,7 +164,7 @@ def generate(target):
     )
     sources["LockScreen.qml"] = fixture(
         "lockscreen/shell.qml",
-        "pendingPassword firstResponse waitingForPam failed unlocked status videoPath busy accent",
+        "pendingPassword firstResponse waitingForPam failed unlocked status wallpaperPath busy accent",
         "submit",
         """
         signal clearInputs()

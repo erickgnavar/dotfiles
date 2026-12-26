@@ -134,18 +134,20 @@ assert.equal(startupContext.ready.running, true);
 assert(/command: \["bash", "-c", [^\n]*\n\s*running: true/.test(qml));
 assert(qml.includes("if (source && lock.secure)"));
 const mediaActiveExpression = qml.match(
-  /active: (lock.secure && shell.videoPath !== "")/,
+  /active: (lock.secure && shell.wallpaperPath !== "")/,
 )[1];
-for (const [secure, videoPath, expected] of [
+for (const [secure, wallpaperPath, expected] of [
   [false, "", false],
   [false, "/tmp/video.mp4", false],
+  [false, "/tmp/image.jpg", false],
   [true, "", false],
   [true, "/tmp/video.mp4", true],
+  [true, "/tmp/image.jpg", true],
 ]) {
   assert.equal(
     vm.runInNewContext(mediaActiveExpression, {
       lock: { secure },
-      shell: { videoPath },
+      shell: { wallpaperPath },
     }),
     expected,
   );
@@ -188,9 +190,22 @@ for (const [text, expected] of [
   [selectedVideo, ""],
   [selectedVideo + "\u0000", selectedVideo],
 ]) {
-  const selectionContext = vm.createContext({ text, shell: { videoPath: "" } });
+  const selectionContext = vm.createContext({
+    text,
+    shell: { wallpaperPath: "" },
+  });
   vm.runInContext(qml.match(/onStreamFinished: (.*)/)[1], selectionContext);
-  assert.equal(selectionContext.shell.videoPath, expected);
+  assert.equal(selectionContext.shell.wallpaperPath, expected);
+}
+const isVideoExpression = qml.match(/readonly property bool isVideo: (.*)/)[1];
+for (const [wallpaperPath, expected] of [
+  [selectedVideo, true],
+  ["/tmp/image.JPEG", false],
+]) {
+  assert.equal(
+    vm.runInNewContext(isVideoExpression, { shell: { wallpaperPath } }),
+    expected,
+  );
 }
 
 // Fade in only after a frame with valid dimensions reaches the video sink.

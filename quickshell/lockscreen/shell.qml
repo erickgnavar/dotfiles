@@ -17,7 +17,7 @@ ShellRoot {
     property bool failed: false
     property bool unlocked: false
     property string status: "Enter your password"
-    property string videoPath: ""
+    property string wallpaperPath: ""
     readonly property bool busy: unlocked || waitingForPam
     readonly property color accent: unlocked ? "#2ecc71" : failed ? "#f53c3c" : "#7ebae4"
 
@@ -110,10 +110,10 @@ ShellRoot {
     }
 
     Process {
-        command: ["bash", "-c", "find -H \"$HOME/Wallpapers\" -type f -iname '*.mp4' -readable -print0 2>/dev/null | shuf -z -n 1"]
+        command: ["bash", "-c", "find -H \"$HOME/Wallpapers\" -type f -readable \\( -iname '*.mp4' -o -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \\) -print0 2>/dev/null | shuf -z -n 1"]
         running: true
         stdout: StdioCollector {
-            onStreamFinished: shell.videoPath = text.endsWith("\u0000") ? text.slice(0, -1) : ""
+            onStreamFinished: shell.wallpaperPath = text.endsWith("\u0000") ? text.slice(0, -1) : ""
         }
     }
 
@@ -148,14 +148,21 @@ ShellRoot {
 
             Loader {
                 anchors.fill: parent
-                active: lock.secure && shell.videoPath !== ""
+                active: lock.secure && shell.wallpaperPath !== ""
                 sourceComponent: Item {
+                    id: wallpaper
+                    readonly property bool isVideo: shell.wallpaperPath.toLowerCase().endsWith(".mp4")
+                    readonly property url mediaUrl: "file://" + encodeURIComponent(shell.wallpaperPath).replace(/%2F/gi, "/")
+
+                    Image {
+                        anchors.fill: parent
+                        source: wallpaper.isVideo ? "" : wallpaper.mediaUrl
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                    }
                     MediaPlayer {
                         id: player
-                        source: {
-                            const path = shell.videoPath;
-                            return path ? "file://" + encodeURIComponent(path).replace(/%2F/gi, "/") : "";
-                        }
+                        source: wallpaper.isVideo ? wallpaper.mediaUrl : ""
                         videoOutput: video
                         loops: MediaPlayer.Infinite
                         onErrorOccurred: function (error, errorString) {

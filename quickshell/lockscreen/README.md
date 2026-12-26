@@ -1,6 +1,6 @@
 # Quickshell lock screen
 
-A Sway lock screen with per-monitor video backgrounds, clock/date, PAM authentication,
+A Sway lock screen with per-monitor image or video backgrounds, clock/date, PAM authentication,
 and animated password feedback. The layout adapts to small displays and long PAM messages.
 
 ## Setup
@@ -21,10 +21,10 @@ There is no fallback locker.
 
 ## Behavior
 
-- An inline Bash command uses GNU `find` and `shuf` to select a random readable MP4 recursively
-  under `~/Wallpapers` during startup. Null-separated paths preserve special filenames.
-  Video initializes only after locking, then fades in over a dark gradient when its first frame
-  arrives. The gradient remains if media is missing or fails; media never gates lock readiness.
+- An inline Bash command uses GNU `find` and `shuf` to select a random readable PNG, JPEG, or MP4
+  recursively under `~/Wallpapers` during startup. Null-separated paths preserve special filenames.
+  Media loads only after locking. Video fades in over a dark gradient when its first frame arrives.
+  The gradient remains if media is missing or fails; media never gates lock readiness.
 - The password input stays focused but hidden. Enter submits; Escape clears it and resets feedback.
   Additional PAM prompts are supported; prompts requesting visible responses show an input field.
 - Typing pulses a circle, checking shows an ellipsis, failure turns it red and shakes it,
